@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src https://qreleyrivnxajrcozvla.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Family Vault · Eyesistent</title>
+<!--
+  Upload page of the Family Vault: https://<address>/#<token>. One file, no other parts; any static web host can serve it.
+  The address must be in the table vault_settings (page_url), then the app puts it into its links.
+  Server: Backend/supabase/functions/vault. The part after # never reaches the web host.
+-->
+<style>
+:root { --bg:#F8F7F4; --card:#fff; --text:#17233F; --soft:#5C667A; --line:#E5E3DE; --accent:#7347CF; --tint:#EEE7FB; --warn:#8A5A00; --warnbg:#FDF3DF; --bad:#B4232A; --good:#1E7B4F; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121722; --card:#1C2433; --text:#F4F5F8; --soft:#A9B2C3; --line:#313B4E; --accent:#8D66E3; --tint:#2C2347; --warn:#F1C473; --warnbg:#33291A; --bad:#FF8B8B; --good:#6FD3A2; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width:560px; margin:0 auto; padding:28px 18px calc(40px + env(safe-area-inset-bottom)); }
+.brand { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:800; letter-spacing:-.02em; margin:0 0 26px; } .brand img { width:42px; height:auto; }
+h1 { font-size:33px; line-height:1.1; letter-spacing:-.025em; margin:0 0 8px; overflow-wrap:anywhere; text-wrap:balance; }
+p { margin:0 0 14px; } .soft { color:var(--soft); font-size:15px; }
+section { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin-top:18px; }
+label.field { display:block; font-weight:600; margin-bottom:8px; }
+input[type=text] { width:100%; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:13px 14px; }
+.check { display:flex; gap:11px; align-items:flex-start; font-size:15px; margin:16px 0; }
+.check input { width:21px; height:21px; margin:1px 0 0; accent-color:var(--accent); flex:none; }
+button { font:inherit; font-weight:600; border:0; border-radius:14px; min-height:52px; padding:0 18px; cursor:pointer; width:100%; background:var(--accent); color:#fff; }
+button:disabled { opacity:.45; cursor:default; }
+button.plain { background:transparent; color:var(--accent); min-height:44px; } button.bad { color:var(--bad); }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(82px,1fr)); gap:6px; margin-top:14px; }
+.tile { position:relative; aspect-ratio:1; border-radius:9px; overflow:hidden; background:var(--tint); }
+.tile img { width:100%; height:100%; object-fit:cover; display:block; opacity:.5; transition:opacity .25s; } .tile.ok img { opacity:1; }
+.tile span { position:absolute; right:5px; bottom:5px; min-width:23px; height:23px; border-radius:12px; font-size:13px; font-weight:700; display:grid; place-items:center; color:#fff; background:#0008; }
+.tile.ok span { background:#1E7B4F; } .tile.no span { background:#B4232A; }
+progress { width:100%; height:8px; accent-color:var(--accent); margin:6px 0; }
+.note { background:var(--warnbg); color:var(--warn); border-radius:12px; padding:12px 14px; font-size:15px; margin:14px 0 0; }
+.status { font-weight:600; margin:0; } .good { color:var(--good); } .err { color:var(--bad); }
+footer { margin-top:24px; font-size:14px; color:var(--soft); } footer a { color:inherit; margin-right:14px; }
+[hidden] { display:none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand"><img src="/assets/eye-small.png" alt="" width="160" height="131">Eyesistent</p>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+  <section id="form" hidden>
+    <label class="field" for="sender" data-t="nameLabel"></label>
+    <input id="sender" type="text" maxlength="40" autocomplete="name">
+    <label class="check"><input id="agree" type="checkbox"><span id="agreeText"></span></label>
+    <input id="files" type="file" multiple accept="image/jpeg,image/png,image/heic,image/heif,image/webp" hidden>
+    <button id="choose" disabled data-t="choose"></button>
+    <p class="soft" style="margin:12px 0 0" data-t="tip"></p>
+  </section>
+  <section id="work" hidden aria-live="polite">
+    <p class="status" id="status"></p>
+    <progress id="bar" max="1" value="0"></progress>
+    <p class="soft" id="detail" style="margin:0"></p>
+    <p class="note" id="nodate" hidden></p>
+    <button id="again" class="plain" hidden data-t="again"></button>
+    <div class="grid" id="grid"></div>
+  </section>
+  <button id="forget" class="plain bad" hidden data-t="forget"></button>
+  <p id="forgot" class="soft" role="status"></p>
+  <footer><p id="privacy"></p><a id="linkPrivacy" hidden data-t="privacyLink"></a><a id="linkImprint" hidden data-t="imprint"></a></footer>
+</main>
+<script>
+"use strict";
+const API = "https://qreleyrivnxajrcozvla.supabase.co/functions/v1/vault";
+// The links at the bottom.
+const PRIVACY_URL = "/datenschutz.html", IMPRINT_URL = "/impressum.html";
+
+const TEXTS = {
+  en: { ask: "Please add your photos. They will be used to make a photo book.", until: d => `Open until ${d}.`, nameLabel: "Your name", namePlaceholder: "For example Grandma",
+    agree: v => `I may share these photos. The owner of “${v}” can see and download them for a photo book.`, choose: "Choose photos", tip: "Please send the original photos, not ones forwarded in a chat app: those have often lost their date, place and quality. Photos only, no videos.",
+    preparing: "Getting your photos ready…", sending: (a, b) => `${a} of ${b} photos sent`, keep: "Please keep this page open.", thanks: n => n === 1 ? "Thank you! 1 photo has arrived." : `Thank you! ${n} photos have arrived.`, more: "You can add more photos at any time.",
+    nothing: "No new photos were added.", dup: n => `${n} already there.`, full: n => `${n} not added: the vault is full.`, bad: n => `${n} not added: not a photo or too big.`, failed: n => `${n} could not be sent.`, again: "Try again",
+    nodate: n => n === 1 ? "1 photo has no date, so it is harder to put in the right place in the book. Do you have the original?" : `${n} photos have no date, so they are harder to put in the right place in the book. Do you have the originals?`,
+    forget: "Delete all photos I sent", forgetAsk: "Delete all photos you sent from this device?", forgot: n => n === 1 ? "1 photo was deleted." : `${n} photos were deleted.`,
+    privacy: (d, n) => `This is not a backup, please keep your originals. Your photos are stored in the EU. Each one is deleted ${n} days after it was added to a book, and all others on ${d}, unless the owner extends the time once. Date and place saved in the photos are sent along. Other guests can't see your photos. The owner can keep copies on their phone.`,
+    gone: "This link doesn't work anymore", goneText: "The vault has ended or the link is not complete. Please ask for a new link.", closed: "No more photos at the moment", closedText: "The owner has switched off uploads.", early: d => `Opens on ${d}`, earlyText: "Please come back then with the same link.",
+    fullTitle: "The vault is full", fullText: "Thank you! There is no more room for photos.", offline: "No connection. Please check your internet and try again.", loading: "Opening…", privacyLink: "Privacy policy", imprint: "Legal notice" },
+  de: { ask: "Bitte füge deine Fotos hinzu. Daraus entsteht ein Fotobuch.", until: d => `Geöffnet bis ${d}.`, nameLabel: "Dein Name", namePlaceholder: "Zum Beispiel Oma",
+    agree: v => `Ich darf diese Fotos teilen. Wer „${v}“ angelegt hat, kann sie für ein Fotobuch ansehen und herunterladen.`, choose: "Fotos auswählen", tip: "Bitte schicke die Originalfotos und keine aus einem Chat weitergeleiteten: Dort gehen Datum, Ort und Qualität oft verloren. Nur Fotos, keine Videos.",
+    preparing: "Deine Fotos werden vorbereitet …", sending: (a, b) => `${a} von ${b} Fotos gesendet`, keep: "Bitte lass diese Seite geöffnet.", thanks: n => n === 1 ? "Danke! 1 Foto ist angekommen." : `Danke! ${n} Fotos sind angekommen.`, more: "Du kannst jederzeit weitere Fotos hinzufügen.",
+    nothing: "Es wurden keine neuen Fotos hinzugefügt.", dup: n => `${n} schon vorhanden.`, full: n => `${n} nicht hinzugefügt: Der Tresor ist voll.`, bad: n => `${n} nicht hinzugefügt: kein Foto oder zu groß.`, failed: n => `${n} konnten nicht gesendet werden.`, again: "Noch einmal versuchen",
+    nodate: n => n === 1 ? "1 Foto hat kein Datum und lässt sich im Buch schwerer einordnen. Hast du das Original?" : `${n} Fotos haben kein Datum und lassen sich im Buch schwerer einordnen. Hast du die Originale?`,
+    forget: "Alle meine Fotos löschen", forgetAsk: "Alle Fotos löschen, die du von diesem Gerät gesendet hast?", forgot: n => n === 1 ? "1 Foto wurde gelöscht." : `${n} Fotos wurden gelöscht.`,
+    privacy: (d, n) => `Das ist kein Backup, bitte behalte deine Originale. Deine Fotos werden in der EU gespeichert. Jedes wird ${n} Tage nach dem Einfügen in ein Buch gelöscht, alle anderen am ${d}, außer die Zeit wird einmal verlängert. Datum und Ort in den Fotos werden mitgesendet. Andere Gäste sehen deine Fotos nicht. Wer den Tresor angelegt hat, kann Kopien auf dem eigenen Handy behalten.`,
+    gone: "Dieser Link funktioniert nicht mehr", goneText: "Der Tresor ist beendet oder der Link ist nicht vollständig. Bitte frag nach einem neuen Link.", closed: "Zurzeit keine weiteren Fotos", closedText: "Das Hochladen wurde ausgeschaltet.", early: d => `Öffnet am ${d}`, earlyText: "Bitte komm dann mit demselben Link wieder.",
+    fullTitle: "Der Tresor ist voll", fullText: "Danke! Es ist kein Platz mehr für weitere Fotos.", offline: "Keine Verbindung. Bitte prüfe dein Internet und versuche es noch einmal.", loading: "Wird geöffnet …", privacyLink: "Datenschutz", imprint: "Impressum" },
+  pl: { ask: "Dodaj swoje zdjęcia. Powstanie z nich fotoksiążka.", until: d => `Otwarte do ${d}.`, nameLabel: "Twoje imię", namePlaceholder: "Na przykład Babcia",
+    agree: v => `Mogę udostępnić te zdjęcia. Właściciel „${v}” może je oglądać i pobrać do fotoksiążki.`, choose: "Wybierz zdjęcia", tip: "Wyślij oryginalne zdjęcia, a nie przesłane dalej w komunikatorze: często tracą one datę, miejsce i jakość. Tylko zdjęcia, bez filmów.",
+    preparing: "Przygotowujemy Twoje zdjęcia…", sending: (a, b) => `Wysłano ${a} z ${b} zdjęć`, keep: "Nie zamykaj tej strony.", thanks: n => `Dziękujemy! Dodane zdjęcia: ${n}.`, more: "W każdej chwili możesz dodać więcej zdjęć.",
+    nothing: "Nie dodano nowych zdjęć.", dup: n => `Już dodane wcześniej: ${n}.`, full: n => `Nie dodano, brak miejsca: ${n}.`, bad: n => `Nie dodano, to nie zdjęcie lub plik jest za duży: ${n}.`, failed: n => `Nie udało się wysłać: ${n}.`, again: "Spróbuj ponownie",
+    nodate: n => `Zdjęcia bez daty: ${n}. Trudniej umieścić je w odpowiednim miejscu książki. Czy masz oryginały?`,
+    forget: "Usuń wszystkie moje zdjęcia", forgetAsk: "Usunąć wszystkie zdjęcia wysłane z tego urządzenia?", forgot: n => `Usunięte zdjęcia: ${n}.`,
+    privacy: (d, n) => `To nie jest kopia zapasowa, zachowaj oryginały. Zdjęcia są przechowywane w UE. Każde jest usuwane ${n} dni po dodaniu do książki, a pozostałe ${d}, chyba że właściciel raz przedłuży ten czas. Data i miejsce zapisane w zdjęciach są wysyłane razem z nimi. Inni goście nie widzą Twoich zdjęć. Właściciel może zachować kopie na swoim telefonie.`,
+    gone: "Ten link już nie działa", goneText: "Sejf został zamknięty lub link jest niepełny. Poproś o nowy link.", closed: "Na razie nie można dodawać zdjęć", closedText: "Właściciel wyłączył dodawanie zdjęć.", early: d => `Otwarcie: ${d}`, earlyText: "Wróć wtedy, korzystając z tego samego linku.",
+    fullTitle: "Sejf jest pełny", fullText: "Dziękujemy! Nie ma już miejsca na zdjęcia.", offline: "Brak połączenia. Sprawdź internet i spróbuj ponownie.", loading: "Otwieranie…", privacyLink: "Polityka prywatności", imprint: "Informacje prawne" },
+};
+const lang = (navigator.languages || [navigator.language]).map(l => l.slice(0, 2).toLowerCase()).find(l => TEXTS[l]) || "en";
+const T = TEXTS[lang], $ = id => document.getElementById(id);
+document.documentElement.lang = lang;
+document.querySelectorAll("[data-t]").forEach(e => { e.textContent = T[e.dataset.t]; });
+$("sender").placeholder = T.namePlaceholder;
+for (const [id, url] of [["linkPrivacy", PRIVACY_URL], ["linkImprint", IMPRINT_URL]]) if (url) { $(id).href = url; $(id).hidden = false; }
+const day = iso => new Date(iso).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
+
+const memory = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
+const TYPES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", heic: "image/heic", heif: "image/heif", webp: "image/webp" };
+let token = "", vault = null, senderID = "", busy = false, items = [];
+
+async function call(body) {
+  const answer = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token, ...body }) });
+  const data = await answer.json().catch(() => ({}));
+  if (!answer.ok) throw Object.assign(new Error(data.error || "server"), { code: data.error || "server" });
+  return data;
+}
+const uuid = () => { const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; const h = [...b].map(x => x.toString(16).padStart(2, "0")).join(""); return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`; };
+function message(title, text) { $("title").textContent = title; $("intro").textContent = text; $("form").hidden = true; }
+
+async function open() {
+  token = location.hash.slice(1); items = []; $("grid").replaceChildren(); $("work").hidden = true; $("forget").hidden = true; $("forgot").textContent = ""; $("privacy").textContent = "";
+  message(T.loading, "");
+  try { vault = await call({ action: "open" }); }
+  catch (e) { return e.code === "gone" ? message(T.gone, T.goneText) : message(T.offline, ""); }
+  // One id per vault, so two vaults can't be linked to the same person.
+  const key = "vault:" + token.slice(0, 12);
+  senderID = memory.get(key) || uuid(); memory.set(key, senderID);
+  $("forget").hidden = !memory.get(key + ":sent");
+  $("privacy").textContent = T.privacy(day(vault.expiresAt), vault.bookDays);
+  if (vault.state === "closed") return message(T.closed, T.closedText);
+  if (vault.state === "early") return message(T.early(day(vault.startsAt)), T.earlyText);
+  if (vault.state === "full") return message(T.fullTitle, T.fullText);
+  message(vault.name, T.ask + " " + T.until(day(vault.expiresAt)));
+  $("agreeText").textContent = T.agree(vault.name);
+  $("sender").value = memory.get("vault-name") || "";
+  $("form").hidden = false; ready();
+}
+function ready() { $("choose").disabled = busy || !$("sender").value.trim() || !$("agree").checked; }
+
+/** Date and place from the photo's EXIF data (JPEG and HEIC). */
+function exif(buffer) {
+  const b = new Uint8Array(buffer), v = new DataView(buffer);
+  for (let i = b.indexOf(0x45); i >= 0 && i < b.length - 20; i = b.indexOf(0x45, i + 1)) {
+    if (b[i + 1] !== 0x78 || b[i + 2] !== 0x69 || b[i + 3] !== 0x66 || b[i + 4] || b[i + 5]) continue;
+    const at = i + 6, order = v.getUint16(at), le = order === 0x4949;
+    if (!le && order !== 0x4D4D || v.getUint16(at + 2, le) !== 42) continue;
+    try { return readTIFF(v, at, le); } catch { return {}; }
+  }
+  return {};
+}
+function readTIFF(v, at, le) {
+  const u16 = p => v.getUint16(at + p, le), u32 = p => v.getUint32(at + p, le);
+  const table = start => { const tags = new Map(); if (start) for (let n = u16(start), i = 0; i < n && i < 200; i++) { const p = start + 2 + i * 12; tags.set(u16(p), { count: u32(p + 4), p: p + 8 }); } return tags; };
+  const ascii = t => { if (!t) return ""; const p = t.count > 4 ? u32(t.p) : t.p; let s = ""; for (let i = 0; i < Math.min(t.count, 40); i++) { const c = v.getUint8(at + p + i); if (!c) break; s += String.fromCharCode(c); } return s; };
+  const degrees = t => { if (!t || t.count !== 3) return NaN; const p = u32(t.p); return [1, 60, 3600].reduce((sum, d, i) => { const below = u32(p + i * 8 + 4); return sum + (below ? u32(p + i * 8) / below : 0) / d; }, 0); };
+  const main = table(u32(4)), photo = main.has(0x8769) ? table(u32(main.get(0x8769).p)) : new Map(), gps = main.has(0x8825) ? table(u32(main.get(0x8825).p)) : new Map(), out = {};
+  const date = (ascii(photo.get(0x9003)) || ascii(main.get(0x0132))).match(/^((?:19|20)\d\d):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/);
+  if (date) out.takenAt = `${date[1]}-${date[2]}-${date[3]}T${date[4]}:${date[5]}:${date[6]}`;
+  const lat = degrees(gps.get(2)), lon = degrees(gps.get(4));
+  if (Number.isFinite(lat) && Number.isFinite(lon) && (lat || lon)) { out.latitude = ascii(gps.get(1)) === "S" ? -lat : lat; out.longitude = ascii(gps.get(3)) === "W" ? -lon : lon; }
+  return out;
+}
+/** A small picture for the owner's list; null when this browser can't show the format. */
+async function preview(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const w = img.naturalWidth, h = img.naturalHeight, f = Math.min(1, 480 / Math.max(w, h)), c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(w * f)); c.height = Math.max(1, Math.round(h * f));
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(done => c.toBlob(done, "image/jpeg", 0.75));
+    c.width = c.height = 0;
+    return { blob, w, h };
+  } catch { return null; } finally { URL.revokeObjectURL(url); }
+}
+
+function show(item, state) {
+  item.state = state;
+  item.tile.className = "tile" + (state === "ok" || state === "duplicate" ? " ok" : state === "wait" ? "" : " no");
+  item.tile.lastChild.textContent = state === "ok" || state === "duplicate" ? "✓" : state === "wait" ? "…" : "!";
+  progress();
+}
+function progress() {
+  const n = s => items.filter(i => i.state === s).length, waiting = n("wait"), ok = n("ok");
+  $("bar").max = items.length || 1; $("bar").value = items.length - waiting; $("bar").hidden = !waiting;
+  $("status").className = "status" + (waiting ? "" : ok ? " good" : "");
+  $("status").textContent = waiting ? T.sending(items.length - waiting, items.length) : ok ? T.thanks(ok) : T.nothing;
+  $("detail").textContent = [waiting ? T.keep : ok ? T.more : "", ...["dup:duplicate", "full:full", "bad:bad", "failed:failed"].map(x => x.split(":")).map(([t, s]) => n(s) ? T[t](n(s)) : "")].filter(Boolean).join(" ");
+  $("again").hidden = waiting > 0 || !n("failed");
+  const nodate = items.filter(i => i.state === "ok" && !i.info?.takenAt).length;
+  $("nodate").hidden = waiting > 0 || !nodate; $("nodate").textContent = nodate ? T.nodate(nodate) : "";
+}
+async function put(url, blob, type) {
+  const answer = await fetch(url, { method: "PUT", headers: { "Content-Type": type }, body: blob });
+  if (!answer.ok) throw new Error("upload " + answer.status);
+}
+async function send(item) {
+  const { file, type } = item;
+  if (!type || file.size < 100 || file.size > vault.maxBytes) return show(item, "bad");
+  const small = await preview(file);
+  if (small?.blob) { const img = new Image(); img.alt = ""; img.src = URL.createObjectURL(small.blob); item.tile.querySelector("img")?.remove(); item.tile.prepend(img); }
+  let buffer = await file.arrayBuffer();
+  const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buffer))].map(x => x.toString(16).padStart(2, "0")).join("");
+  item.info = exif(buffer); buffer = null;
+  const { files: [place] } = await call({ action: "start", sender: $("sender").value.trim(), senderID, files: [{ name: file.name, type, bytes: file.size, sha256: hash, width: small?.w, height: small?.h, ...item.info }] });
+  if (place.skip) return show(item, place.skip);
+  await put(place.upload, file, type);
+  if (small?.blob) await put(place.preview, small.blob, "image/jpeg").catch(() => {});
+  const { accepted } = await call({ action: "done", senderID, ids: [place.id] });
+  if (accepted.length) { memory.set("vault:" + token.slice(0, 12) + ":sent", "1"); $("forget").hidden = false; }
+  show(item, accepted.length ? "ok" : "bad");
+}
+async function run(list) {
+  if (busy || !list.length) return;
+  busy = true; ready(); $("sender").disabled = $("agree").disabled = $("forget").disabled = true; $("forgot").textContent = "";
+  memory.set("vault-name", $("sender").value.trim());
+  const queue = [...list];
+  await Promise.all([1, 2, 3].map(async () => {
+    for (let item; (item = queue.shift());) {
+      for (let attempt = 1; ; attempt++) {
+        try { await send(item); break; }
+        catch (e) {
+          if (attempt === 3 || ["gone", "closed", "bad_file", "bad_request"].includes(e.code)) { show(item, "failed"); break; }
+          await new Promise(r => setTimeout(r, 1500 * attempt));
+        }
+      }
+    }
+  }));
+  busy = false; $("sender").disabled = $("agree").disabled = $("forget").disabled = false; ready(); progress();
+}
+$("sender").oninput = $("agree").onchange = ready;
+$("choose").onclick = () => $("files").click();
+$("files").onchange = () => {
+  const files = [...$("files").files]; $("files").value = "";
+  if (!files.length || busy) return;
+  items = files.map(file => {
+    const tile = document.createElement("div"); tile.className = "tile"; tile.append(document.createElement("span")); tile.lastChild.textContent = "…";
+    // Some browsers don't know HEIC and call it an unknown file: then the ending counts (the server looks inside anyway).
+    const type = Object.values(TYPES).includes(file.type) ? file.type : /^(video|audio|text)\//.test(file.type) ? null : TYPES[file.name.split(".").pop().toLowerCase()];
+    return { file, tile, type, state: "wait" };
+  });
+  $("grid").replaceChildren(...items.map(i => i.tile)); $("work").hidden = false; progress(); $("work").scrollIntoView({ behavior: "smooth", block: "start" });
+  run(items);
+};
+$("again").onclick = () => { const list = items.filter(i => i.state === "failed"); list.forEach(i => show(i, "wait")); run(list); };
+$("forget").onclick = async () => {
+  if (busy || !confirm(T.forgetAsk)) return;
+  try {
+    const { removed } = await call({ action: "forget", senderID });
+    $("forgot").textContent = T.forgot(removed); $("forget").hidden = true; $("work").hidden = true; items = [];
+    try { localStorage.removeItem("vault:" + token.slice(0, 12) + ":sent"); } catch { /* private window */ }
+  } catch { $("forgot").textContent = T.offline; }
+};
+addEventListener("beforeunload", e => { if (busy) e.preventDefault(); });
+addEventListener("hashchange", open);
+open();
+</script>
+</body>
+</html>
