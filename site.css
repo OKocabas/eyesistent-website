@@ -101,6 +101,9 @@ select { font:inherit; font-size:16px; color:inherit; background:transparent; bo
 .vault { padding:clamp(72px,9vw,130px) 0; }
 .vault .wrap { display:grid; grid-template-columns:1.05fr .95fr; gap:var(--gap); align-items:center; }
 .vault .lead { margin:20px 0 26px; }
+.vault .table { grid-template-columns:.95fr 1.05fr; margin-top:clamp(56px,7vw,100px); } .table img { width:100%; border-radius:28px; }
+.table h3 { font-size:clamp(27px,3.2vw,40px); line-height:1.1; letter-spacing:-.025em; } .table .note { margin-top:24px; }
+.table ol { counter-reset:step; } .table ol li { counter-increment:step; display:flex; gap:16px; } .table ol li::before { content:counter(step); font-weight:750; color:var(--violet); }
 .facts { margin:0; padding:0; list-style:none; } .facts li { padding:13px 0; border-top:1px solid var(--line); } .facts li:last-child { border-bottom:1px solid var(--line); }
 .card { background:var(--card); border:1px solid var(--line); border-radius:28px; padding:clamp(22px,3vw,34px); }
 .card .name { font-size:27px; font-weight:800; letter-spacing:-.02em; } .card .until { color:var(--soft); font-size:16px; margin:4px 0 22px; }
