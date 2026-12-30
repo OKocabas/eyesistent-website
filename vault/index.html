@@ -34,9 +34,10 @@ button.plain { background:transparent; color:var(--accent); min-height:44px; } b
 .tile { position:relative; aspect-ratio:1; border-radius:9px; overflow:hidden; background:var(--tint); }
 .tile img { width:100%; height:100%; object-fit:cover; display:block; opacity:.5; transition:opacity .25s; } .tile.ok img { opacity:1; }
 .tile span { position:absolute; right:5px; bottom:5px; min-width:23px; height:23px; border-radius:12px; font-size:13px; font-weight:700; display:grid; place-items:center; color:#fff; background:#0008; }
-.tile.ok span { background:#1E7B4F; } .tile.no span { background:#B4232A; }
+.tile.ok span { background:#1E7B4F; } .tile.no span { background:#B4232A; } .tile.small span { background:#8A5A00; }
 progress { width:100%; height:8px; accent-color:var(--accent); margin:6px 0; }
 .note { background:var(--warnbg); color:var(--warn); border-radius:12px; padding:12px 14px; font-size:15px; margin:14px 0 0; }
+.note button { margin-top:10px; } .note button.plain { margin-top:2px; color:inherit; }
 .status { font-weight:600; margin:0; } .good { color:var(--good); } .err { color:var(--bad); }
 footer { margin-top:24px; font-size:14px; color:var(--soft); } footer a { color:inherit; margin-right:14px; }
 [hidden] { display:none !important; }
@@ -60,6 +61,7 @@ footer { margin-top:24px; font-size:14px; color:var(--soft); } footer a { color:
     <p class="status" id="status"></p>
     <progress id="bar" max="1" value="0"></progress>
     <p class="soft" id="detail" style="margin:0"></p>
+    <div class="note" id="small" hidden><span id="smallText"></span><button id="originals" data-t="originals"></button><button id="anyway" class="plain" data-t="anyway"></button></div>
     <p class="note" id="nodate" hidden></p>
     <button id="again" class="plain" hidden data-t="again"></button>
     <div class="grid" id="grid"></div>
@@ -80,6 +82,8 @@ const TEXTS = {
     preparing: "Getting your photos ready…", sending: (a, b) => `${a} of ${b} photos sent`, keep: "Please keep this page open.", thanks: n => n === 1 ? "Thank you! 1 photo has arrived." : `Thank you! ${n} photos have arrived.`, more: "You can add more photos at any time.",
     nothing: "No new photos were added.", dup: n => `${n} already there.`, full: n => `${n} not added: the vault is full.`, bad: n => `${n} not added: not a photo or too big.`, failed: n => `${n} could not be sent.`, again: "Try again",
     nodate: n => n === 1 ? "1 photo has no date, so it is harder to put in the right place in the book. Do you have the original?" : `${n} photos have no date, so they are harder to put in the right place in the book. Do you have the originals?`,
+    small: n => n === 1 ? "1 photo has not been sent yet: its resolution is low and it may look blurry in the printed book. Please choose the original photo, not one from a chat app." : `${n} photos have not been sent yet: their resolution is low and they may look blurry in the printed book. Please choose the original photos, not ones from a chat app.`,
+    originals: "Choose the originals", anyway: "I don't have them, send anyway",
     forget: "Delete all photos I sent", forgetAsk: "Delete all photos you sent from this device?", forgot: n => n === 1 ? "1 photo was deleted." : `${n} photos were deleted.`,
     privacy: (d, n) => `This is not a backup, please keep your originals. Your photos are stored in the EU. Each one is deleted ${n} days after it was added to a book, and all others on ${d}, unless the owner extends the time once. Date and place saved in the photos are sent along. Other guests can't see your photos. The owner can keep copies on their phone.`,
     gone: "This link doesn't work anymore", goneText: "The vault has ended or the link is not complete. Please ask for a new link.", closed: "No more photos at the moment", closedText: "The owner has switched off uploads.", early: d => `Opens on ${d}`, earlyText: "Please come back then with the same link.",
@@ -89,6 +93,8 @@ const TEXTS = {
     preparing: "Deine Fotos werden vorbereitet …", sending: (a, b) => `${a} von ${b} Fotos gesendet`, keep: "Bitte lass diese Seite geöffnet.", thanks: n => n === 1 ? "Danke! 1 Foto ist angekommen." : `Danke! ${n} Fotos sind angekommen.`, more: "Du kannst jederzeit weitere Fotos hinzufügen.",
     nothing: "Es wurden keine neuen Fotos hinzugefügt.", dup: n => `${n} schon vorhanden.`, full: n => `${n} nicht hinzugefügt: Der Tresor ist voll.`, bad: n => `${n} nicht hinzugefügt: kein Foto oder zu groß.`, failed: n => `${n} konnten nicht gesendet werden.`, again: "Noch einmal versuchen",
     nodate: n => n === 1 ? "1 Foto hat kein Datum und lässt sich im Buch schwerer einordnen. Hast du das Original?" : `${n} Fotos haben kein Datum und lassen sich im Buch schwerer einordnen. Hast du die Originale?`,
+    small: n => n === 1 ? "1 Foto wurde noch nicht gesendet: Die Auflösung ist niedrig, im gedruckten Buch kann es unscharf wirken. Bitte wähle das Originalfoto und keines aus einem Chat." : `${n} Fotos wurden noch nicht gesendet: Die Auflösung ist niedrig, im gedruckten Buch können sie unscharf wirken. Bitte wähle die Originalfotos und keine aus einem Chat.`,
+    originals: "Originale auswählen", anyway: "Habe ich nicht, trotzdem senden",
     forget: "Alle meine Fotos löschen", forgetAsk: "Alle Fotos löschen, die du von diesem Gerät gesendet hast?", forgot: n => n === 1 ? "1 Foto wurde gelöscht." : `${n} Fotos wurden gelöscht.`,
     privacy: (d, n) => `Das ist kein Backup, bitte behalte deine Originale. Deine Fotos werden in der EU gespeichert. Jedes wird ${n} Tage nach dem Einfügen in ein Buch gelöscht, alle anderen am ${d}, außer die Zeit wird einmal verlängert. Datum und Ort in den Fotos werden mitgesendet. Andere Gäste sehen deine Fotos nicht. Wer den Tresor angelegt hat, kann Kopien auf dem eigenen Handy behalten.`,
     gone: "Dieser Link funktioniert nicht mehr", goneText: "Der Tresor ist beendet oder der Link ist nicht vollständig. Bitte frag nach einem neuen Link.", closed: "Zurzeit keine weiteren Fotos", closedText: "Das Hochladen wurde ausgeschaltet.", early: d => `Öffnet am ${d}`, earlyText: "Bitte komm dann mit demselben Link wieder.",
@@ -98,6 +104,8 @@ const TEXTS = {
     preparing: "Przygotowujemy Twoje zdjęcia…", sending: (a, b) => `Wysłano ${a} z ${b} zdjęć`, keep: "Nie zamykaj tej strony.", thanks: n => `Dziękujemy! Dodane zdjęcia: ${n}.`, more: "W każdej chwili możesz dodać więcej zdjęć.",
     nothing: "Nie dodano nowych zdjęć.", dup: n => `Już dodane wcześniej: ${n}.`, full: n => `Nie dodano, brak miejsca: ${n}.`, bad: n => `Nie dodano, to nie zdjęcie lub plik jest za duży: ${n}.`, failed: n => `Nie udało się wysłać: ${n}.`, again: "Spróbuj ponownie",
     nodate: n => `Zdjęcia bez daty: ${n}. Trudniej umieścić je w odpowiednim miejscu książki. Czy masz oryginały?`,
+    small: n => `Zdjęcia jeszcze niewysłane: ${n}. Mają niską rozdzielczość i w wydrukowanej książce mogą być nieostre. Wybierz oryginalne zdjęcia, a nie te z komunikatora.`,
+    originals: "Wybierz oryginały", anyway: "Nie mam ich, wyślij mimo to",
     forget: "Usuń wszystkie moje zdjęcia", forgetAsk: "Usunąć wszystkie zdjęcia wysłane z tego urządzenia?", forgot: n => `Usunięte zdjęcia: ${n}.`,
     privacy: (d, n) => `To nie jest kopia zapasowa, zachowaj oryginały. Zdjęcia są przechowywane w UE. Każde jest usuwane ${n} dni po dodaniu do książki, a pozostałe ${d}, chyba że właściciel raz przedłuży ten czas. Data i miejsce zapisane w zdjęciach są wysyłane razem z nimi. Inni goście nie widzą Twoich zdjęć. Właściciel może zachować kopie na swoim telefonie.`,
     gone: "Ten link już nie działa", goneText: "Sejf został zamknięty lub link jest niepełny. Poproś o nowy link.", closed: "Na razie nie można dodawać zdjęć", closedText: "Właściciel wyłączył dodawanie zdjęć.", early: d => `Otwarcie: ${d}`, earlyText: "Wróć wtedy, korzystając z tego samego linku.",
@@ -186,9 +194,12 @@ async function preview(file) {
   } catch { return null; } finally { URL.revokeObjectURL(url); }
 }
 
+/** Smaller than photos from a camera: mostly forwarded in a chat (often 1600 pixels). The same rule as in the app (VaultPhoto.isLowResolution). */
+const isSmall = p => !!p && (Math.max(p.w, p.h) < 2000 || p.w * p.h < 1000000);
+
 function show(item, state) {
   item.state = state;
-  item.tile.className = "tile" + (state === "ok" || state === "duplicate" ? " ok" : state === "wait" ? "" : " no");
+  item.tile.className = "tile" + (state === "ok" || state === "duplicate" ? " ok" : state === "wait" ? "" : state === "small" ? " small" : " no");
   item.tile.lastChild.textContent = state === "ok" || state === "duplicate" ? "✓" : state === "wait" ? "…" : "!";
   progress();
 }
@@ -196,7 +207,9 @@ function progress() {
   const n = s => items.filter(i => i.state === s).length, waiting = n("wait"), ok = n("ok");
   $("bar").max = items.length || 1; $("bar").value = items.length - waiting; $("bar").hidden = !waiting;
   $("status").className = "status" + (waiting ? "" : ok ? " good" : "");
-  $("status").textContent = waiting ? T.sending(items.length - waiting, items.length) : ok ? T.thanks(ok) : T.nothing;
+  const small = n("small");
+  $("status").textContent = waiting ? T.sending(items.length - waiting - small, items.length) : ok ? T.thanks(ok) : small ? "" : T.nothing;
+  $("small").hidden = waiting > 0 || !small; $("smallText").textContent = small ? T.small(small) : "";
   $("detail").textContent = [waiting ? T.keep : ok ? T.more : "", ...["dup:duplicate", "full:full", "bad:bad", "failed:failed"].map(x => x.split(":")).map(([t, s]) => n(s) ? T[t](n(s)) : "")].filter(Boolean).join(" ");
   $("again").hidden = waiting > 0 || !n("failed");
   const nodate = items.filter(i => i.state === "ok" && !i.info?.takenAt).length;
@@ -211,6 +224,8 @@ async function send(item) {
   if (!type || file.size < 100 || file.size > vault.maxBytes) return show(item, "bad");
   const small = await preview(file);
   if (small?.blob) { const img = new Image(); img.alt = ""; img.src = URL.createObjectURL(small.blob); item.tile.querySelector("img")?.remove(); item.tile.prepend(img); }
+  // Waits for the guest: the original instead, or this one after all.
+  if (isSmall(small) && !item.anyway) return show(item, "small");
   let buffer = await file.arrayBuffer();
   const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buffer))].map(x => x.toString(16).padStart(2, "0")).join("");
   item.info = exif(buffer); buffer = null;
@@ -241,7 +256,8 @@ async function run(list) {
   busy = false; $("sender").disabled = $("agree").disabled = $("forget").disabled = false; ready(); progress();
 }
 $("sender").oninput = $("agree").onchange = ready;
-$("choose").onclick = () => $("files").click();
+$("choose").onclick = $("originals").onclick = () => $("files").click();
+$("anyway").onclick = () => { const list = items.filter(i => i.state === "small"); list.forEach(i => { i.anyway = true; show(i, "wait"); }); run(list); };
 $("files").onchange = () => {
   const files = [...$("files").files]; $("files").value = "";
   if (!files.length || busy) return;
@@ -263,7 +279,7 @@ $("forget").onclick = async () => {
     try { localStorage.removeItem("vault:" + token.slice(0, 12) + ":sent"); } catch { /* private window */ }
   } catch { $("forgot").textContent = T.offline; }
 };
-addEventListener("beforeunload", e => { if (busy) e.preventDefault(); });
+addEventListener("beforeunload", e => { if (busy || items.some(i => i.state === "small")) e.preventDefault(); });
 addEventListener("hashchange", open);
 open();
 </script>
