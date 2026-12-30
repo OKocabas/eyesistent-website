@@ -3,20 +3,28 @@
 const TEXTS = {
   en: {
     title: "Eyesistent Photobooks – photos in, finished book out",
+    myCap: "Examples, drawn with AI.",
+    wi0: "This is how the page was.",
+    ph3: "You in your story",
+    ph2: "Your characters, in four styles",
+    ph1: "Your photo",
+    phH: "Your photo turns into characters",
+    vSort: "Animation: blurry and duplicate pictures fade from a wall of photos, faces are framed, and the best pictures land in an open photo book.",
+    howP: "You don't have to search or sort anything first.",
     navFeat: "Features",
     h1: "Photos in. Finished book out.",
-    lead: "Eyesistent recognises your family, reads places and days from the pictures and designs the whole book on your iPhone. You only change what you want different.",
+    lead: "Give Eyesistent hundreds of photos at once. The app recognises your family, sorts them, picks out the good pictures and designs the whole book on your iPhone.",
     see: "See the books",
     notify: "Tell me when it's out",
     soon: "Coming soon for iPhone and iPad",
     autoCap: "31 photos, 20 pages, under a minute. That is how this recording went; it is shortened here. More photos take longer.",
-    howH: "You choose the photos. The app does the rest.",
-    h1a: "Choose photos",
-    h1b: "Whole days or months at once: from your iPhone, from albums and files, or from the Family Vault.",
-    h2a: "Let it be designed",
-    h2b: "Blurry pictures, screenshots and near-duplicates are pointed out to you. Then the app sorts by date, place and people and fills the cover and pages.",
-    h3a: "Look through and order",
-    h3b: "Leaf through your book, change what you like and have it printed.",
+    howH: "Hundreds of photos in. The app finds the best ones.",
+    h1a: "Add everything",
+    h1b: "Whole months with one tap: from your iPhone, from albums and files, or from the Family Vault.",
+    h2a: "The app sorts and chooses",
+    h2b: "It recognises the faces of your family and sorts by people, days and places. It leaves out blurry pictures and screenshots, and of near-identical shots it keeps the best.",
+    h3a: "Look at the finished book",
+    h3b: "Cover and pages are already filled. Swap photos if you like, and have your book printed.",
     plan: "Automatic design is part of Eyesistent Basic and Premium. You can design books by hand and create stories without a subscription.",
     booksH: "The right book for every memory",
     booksP: "Each kind of book has its own covers and pages to suit the occasion.",
@@ -54,9 +62,8 @@ const TEXTS = {
     my3p: "The time before your child arrived can be in the book too.",
     wiH: "A wish for every page",
     wiP: "Just write what should be different. The app draws the page again to match. If you liked the old one better, you can bring it back.",
-    wi1: "Dad wears a red scarf.",
-    wi2: "There is a chocolate cake on the table.",
-    wi3: "It is snowing outside.",
+    wi1: "Dad wears a red scarf, and there is a chocolate cake on the table.",
+    wi2: "Grandma and the big sister are there too.",
     fiH: "More characters, more family",
     fiP: "Bring brothers and sisters, grandparents or friends into the story, with one photo each. Guests can be added to single pages or left out.",
     fi1: "If you don't like a character, have it drawn again or say what should change.",
@@ -104,16 +111,15 @@ const TEXTS = {
     f4b: "Colours, frames, titles and captions.",
     f4c: "Every step can be undone.",
     f5: "Tell AIsistent what you want",
-    f5p: "“Add the title Paris in spring to this page and make all maps light.” The chat doesn't just answer, it changes your book. It is there on every page of the app.",
+    f5p: "“Change the cover title to Our big trip and make all maps classic.” The chat doesn't just answer, it changes your book. It is there on every page of the app.",
     ai: "The family in the example photos does not exist. The pictures were made with AI; the recordings from the app are real and shortened.",
     endP: "Eyesistent Photobooks is coming to iPhone and iPad, in 32 languages. Send us a short message and we'll tell you as soon as it's out.",
-    pause: "Pause or play the video",
     vAuto: "Recording from the app: 31 travel photos are selected and become a book with a cover, a trip map and pages.",
-    vMaps: "Recording from the app: trip map with France and Italy, then pages with maps of Paris, Venice and Rome.",
-    vStamp: "Recording from the app: a map stamp of Paris is placed on a page, becomes a Polaroid and changes to satellite.",
-    vCover: "Recording from the app: a watercolour of Positano at sunset is typed into the field for the AI cover.",
-    vShuffle: "Recording from the app: the Shuffle button changes the layout of a page with Paris photos several times.",
-    vChat: "Recording from the app: a title and light maps are requested in the chat, then the page shows both.",
+    vMaps: "Recording from the app: trip map with France and Italy, pages with maps of Paris and Rome, then the same trip map as satellite and classic.",
+    vStamp: "Recording from the app: a map stamp of Venice is placed on a page, becomes a Polaroid and changes to satellite.",
+    vCover: "Recording from the app: the AI draws a watercolour of Positano, the boat turns red on request, then the picture becomes the cover.",
+    vShuffle: "Recording from the app: the Shuffle button changes the layout of a page with Venice photos several times.",
+    vChat: "Recording from the app: a new title and classic maps are requested in the chat, then the cover and the trip map show both.",
     navBooks: "Books", navStory: "Stories", navVault: "Family Vault", navPrivacy: "Privacy",
                 pick: "Choose a style", s1: "Hand-painted", s2: "Animated film", s3: "Pencil", s4: "Block world", cap: "Three pages from our Christmas book with an example family.", tale: "Whoosh! A snowball flew through the air. “Got you!” shouted Emil, and the great snowball fight began.",
     usH: "Eyesistent is the two of us", usP: "We are the owners of Eyesistent. Do you have a question or an idea for a book? Write to us, we would love to hear it.", usMail: "Write an email", usAlt: "The owners of Eyesistent",
@@ -123,20 +129,28 @@ const TEXTS = {
     endH: "Coming soon to the App Store", imprint: "Legal notice", policy: "Privacy policy" },
   pl: {
     title: "Eyesistent Photobooks – wkładasz zdjęcia, wychodzi gotowa książka",
+    myCap: "Przykłady narysowane przez AI.",
+    wi0: "Tak wyglądała strona.",
+    ph3: "Wy w swojej historii",
+    ph2: "Wasze postacie w czterech stylach",
+    ph1: "Twoje zdjęcie",
+    phH: "Z Twojego zdjęcia powstają postacie",
+    vSort: "Animacja: spośród wielu zdjęć znikają nieostre i podwójne, twarze dostają ramki, a najlepsze zdjęcia trafiają do otwartej książki.",
+    howP: "Nie musisz niczego szukać ani wcześniej sortować.",
     navFeat: "Funkcje",
     h1: "Dajesz zdjęcia. Dostajesz książkę.",
-    lead: "Eyesistent rozpoznaje Twoją rodzinę, odczytuje ze zdjęć miejsca i dni i projektuje całą książkę na Twoim iPhonie. Zmieniasz tylko to, co ma być inaczej.",
+    lead: "Daj Eyesistent setki zdjęć naraz. Aplikacja rozpoznaje Twoją rodzinę, sortuje zdjęcia, wybiera te udane i projektuje całą książkę na Twoim iPhonie.",
     see: "Zobacz książki",
     notify: "Daj mi znać, gdy ruszycie",
     soon: "Wkrótce na iPhone'a i iPada",
     autoCap: "31 zdjęć, 20 stron, niecała minuta. Tak było na tym nagraniu, które tu skróciliśmy. Przy większej liczbie zdjęć trwa to dłużej.",
-    howH: "Ty wybierasz zdjęcia. Resztę robi aplikacja.",
-    h1a: "Wybierz zdjęcia",
-    h1b: "Całe dni lub miesiące naraz: z iPhone'a, z albumów i plików albo z Rodzinnego sejfu.",
-    h2a: "Pozwól zaprojektować",
-    h2b: "Aplikacja wskazuje nieostre zdjęcia, zrzuty ekranu i prawie identyczne ujęcia. Potem porządkuje zdjęcia według daty, miejsca i osób i wypełnia okładkę oraz strony.",
-    h3a: "Obejrzyj i zamów",
-    h3b: "Przejrzyj książkę, zmień, co chcesz, i zamów wydruk.",
+    howH: "Dodajesz setki zdjęć. Aplikacja znajduje najlepsze.",
+    h1a: "Dodaj wszystko",
+    h1b: "Całe miesiące jednym dotknięciem: z iPhone'a, z albumów i plików albo z Rodzinnego sejfu.",
+    h2a: "Aplikacja sortuje i wybiera",
+    h2b: "Rozpoznaje twarze Twojej rodziny i porządkuje zdjęcia według osób, dni i miejsc. Pomija nieostre zdjęcia i zrzuty ekranu, a z prawie identycznych ujęć zostawia najlepsze.",
+    h3a: "Obejrzyj gotową książkę",
+    h3b: "Okładka i strony są już wypełnione. Jeśli chcesz, wymień zdjęcia i zamów wydruk.",
     plan: "Automatyczne projektowanie jest częścią Eyesistent Basic i Premium. Książki możesz projektować ręcznie i tworzyć bajki także bez abonamentu.",
     booksH: "Książka na każde wspomnienie",
     booksP: "Każdy rodzaj książki ma własne okładki i strony pasujące do okazji.",
@@ -174,9 +188,8 @@ const TEXTS = {
     my3p: "W książce może się znaleźć także czas, zanim pojawiło się dziecko.",
     wiH: "Życzenie do każdej strony",
     wiP: "Po prostu napisz, co ma być inaczej. Aplikacja narysuje stronę na nowo. Jeśli wolisz poprzednią, możesz ją przywrócić.",
-    wi1: "Tata ma czerwony szalik.",
-    wi2: "Na stole stoi tort czekoladowy.",
-    wi3: "Na dworze pada śnieg.",
+    wi1: "Tata ma czerwony szalik, a na stole stoi tort czekoladowy.",
+    wi2: "Babcia i starsza siostra też są z nami.",
     fiH: "Więcej postaci, więcej rodziny",
     fiP: "Dodaj do historii rodzeństwo, dziadków lub przyjaciół, każdego z jednym zdjęciem. Gości możesz dodać na wybranych stronach albo ich pominąć.",
     fi1: "Jeśli postać Ci się nie podoba, narysuj ją od nowa lub powiedz, co zmienić.",
@@ -224,16 +237,15 @@ const TEXTS = {
     f4b: "Kolory, ramki, tytuły i podpisy.",
     f4c: "Każdy krok można cofnąć.",
     f5: "Powiedz AIsistentowi, czego chcesz",
-    f5p: "„Dodaj na tej stronie tytuł Paryż wiosną i zrób wszystkie mapy jasne”. Czat nie tylko odpowiada, ale zmienia Twoją książkę. Jest na każdej stronie aplikacji.",
+    f5p: "„Zmień tytuł na okładce na Our big trip i zrób wszystkie mapy klasyczne”. Czat nie tylko odpowiada, ale zmienia Twoją książkę. Jest na każdej stronie aplikacji.",
     ai: "Rodzina z przykładowych zdjęć nie istnieje. Zdjęcia powstały z pomocą AI, a nagrania z aplikacji są prawdziwe i skrócone.",
     endP: "Eyesistent Photobooks ukaże się na iPhone'a i iPada, w 32 językach. Napisz do nas krótko, a damy Ci znać, gdy ruszymy.",
-    pause: "Zatrzymaj lub odtwórz film",
     vAuto: "Nagranie z aplikacji: wybór 31 zdjęć z podróży, z których powstaje książka z okładką, mapą i stronami.",
-    vMaps: "Nagranie z aplikacji: mapa podróży z Francją i Włochami, potem strony z mapami Paryża, Wenecji i Rzymu.",
-    vStamp: "Nagranie z aplikacji: pieczątka z mapą Paryża trafia na stronę, zmienia się w polaroid i w widok satelitarny.",
-    vCover: "Nagranie z aplikacji: w pole okładki AI wpisywany jest opis akwareli Positano o zachodzie słońca.",
-    vShuffle: "Nagranie z aplikacji: przycisk Wymieszaj kilka razy zmienia układ strony ze zdjęciami z Paryża.",
-    vChat: "Nagranie z aplikacji: na czacie pada prośba o tytuł i jasne mapy, potem strona pokazuje jedno i drugie.",
+    vMaps: "Nagranie z aplikacji: mapa podróży z Francją i Włochami, strony z mapami Paryża i Rzymu, potem ta sama mapa w wersji satelitarnej i klasycznej.",
+    vStamp: "Nagranie z aplikacji: pieczątka z mapą Wenecji trafia na stronę, zmienia się w polaroid i w widok satelitarny.",
+    vCover: "Nagranie z aplikacji: AI rysuje akwarelę Positano, na życzenie łódka staje się czerwona, a obraz trafia na okładkę.",
+    vShuffle: "Nagranie z aplikacji: przycisk Wymieszaj kilka razy zmienia układ strony ze zdjęciami z Wenecji.",
+    vChat: "Nagranie z aplikacji: na czacie pada prośba o nowy tytuł i klasyczne mapy, potem okładka i mapa podróży pokazują jedno i drugie.",
     navBooks: "Książki", navStory: "Bajki", navVault: "Rodzinny sejf", navPrivacy: "Prywatność",
                 pick: "Wybierz styl", s1: "Ręcznie malowany", s2: "Film animowany", s3: "Ołówek", s4: "Świat z klocków", cap: "Trzy strony z naszej świątecznej książki z przykładową rodziną.", tale: "Świst! W powietrzu poleciała śnieżka. „Mam cię!” – zawołał Emil i zaczęła się wielka bitwa na śnieżki.",
     usH: "Eyesistent to my dwoje", usP: "Jesteśmy właścicielami Eyesistent. Masz pytanie albo pomysł na książkę? Napisz do nas, chętnie odpowiemy.", usMail: "Napisz e-mail", usAlt: "Właściciele Eyesistent",
@@ -245,13 +257,11 @@ const TEXTS = {
 const parts = [...document.querySelectorAll("[data-t]")];
 TEXTS.de = Object.fromEntries(parts.map(e => [e.dataset.t, e.textContent])); TEXTS.de.title = document.title;
 const alts = [...document.querySelectorAll("[data-alt]")]; for (const e of alts) TEXTS.de[e.dataset.alt] = e.alt;
-const labels = [...document.querySelectorAll("[data-label]")]; for (const e of labels) TEXTS.de[e.dataset.label] = e.getAttribute("aria-label");
 const picker = document.getElementById("lang");
 function show(lang) {
   document.documentElement.lang = lang; document.title = TEXTS[lang].title; picker.value = lang;
   for (const e of parts) e.textContent = TEXTS[lang][e.dataset.t] ?? TEXTS.de[e.dataset.t];
   for (const e of alts) e.alt = TEXTS[lang][e.dataset.alt];
-  for (const e of labels) e.setAttribute("aria-label", TEXTS[lang][e.dataset.label]);
 }
 // Nothing is stored: the chosen language only stands in the address.
 const asked = new URLSearchParams(location.search).get("lang");
@@ -262,15 +272,5 @@ const scene = document.getElementById("scene");
 document.querySelectorAll("input[name=style]").forEach(i => { i.onchange = () => scene.querySelectorAll(".look").forEach(p => p.classList.toggle("on", p.dataset.style === i.value)); });
 
 
-// The clips play only while they are on screen, and not at all for people who asked for less motion.
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-for (const box of document.querySelectorAll(".phone")) {
-  const clip = box.querySelector("video"), button = box.querySelector(".pause");
-  let stopped = calm;
-  const mark = () => button.classList.toggle("off", clip.paused);
-  clip.onplay = clip.onpause = mark; mark();
-  button.onclick = () => { stopped = !clip.paused; if (stopped) clip.pause(); else clip.play().catch(mark); };
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting) clip.pause(); else if (!stopped) clip.play().catch(mark); }, { threshold: .35 }).observe(clip);
-}
 const faces = document.getElementById("faces"); faces.classList.add("wait");
 new IntersectionObserver(([e]) => faces.classList.toggle("wait", !e.isIntersecting), { threshold: .5 }).observe(faces);
