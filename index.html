@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Eyesistent Photobooks – Fotobücher, die sich fast von selbst gestalten</title>
-<meta name="description" content="Eyesistent sortiert die Fotos auf deinem iPhone und gestaltet daraus ein Fotobuch: Reisen, Babys erstes Jahr, Hochzeit und gezeichnete Geschichten mit deiner Familie.">
+<title>Eyesistent Photobooks – Fotos rein, fertiges Buch raus</title>
+<meta name="description" content="Eyesistent erkennt deine Familie, liest Orte und Tage aus deinen Fotos und gestaltet daraus ein ganzes Fotobuch: Baby, Reise, Hochzeit, Feste und gezeichnete Geschichten mit euch in der Hauptrolle.">
 <meta property="og:title" content="Eyesistent Photobooks">
 <meta property="og:description" content="Aus den Fotos auf deinem iPhone wird ein fertiges Fotobuch.">
 <meta property="og:image" content="https://eyesistent.com/assets/wedding.jpg">
@@ -12,41 +12,67 @@
 <link rel="canonical" href="https://eyesistent.com/">
 <link rel="icon" href="assets/eye-small.png"><link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="theme-color" content="#F8F7F4">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="assets/eye-small.png" alt="" width="160" height="131">Eyesistent</a>
-  <nav><a href="#books" data-t="navBooks">Bücher</a><a href="#story" data-t="navStory">Geschichten</a><a href="#vault" data-t="navVault">Familientresor</a><a href="#privacy" data-t="navPrivacy">Privatsphäre</a></nav>
+  <nav><a href="#books" data-t="navBooks">Bücher</a><a href="#story" data-t="navStory">Geschichten</a><a href="#features" data-t="navFeat">Funktionen</a><a href="#vault" data-t="navVault">Familientresor</a><a href="#privacy" data-t="navPrivacy">Privatsphäre</a></nav>
   <select id="lang" aria-label="Sprache / Language / Język"><option value="de">Deutsch</option><option value="en">English</option><option value="pl">Polski</option></select>
 </div></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
   <div>
-    <h1 data-t="h1">Deine Fotos wollen ein Buch werden.</h1>
-    <p class="lead" data-t="lead">Eyesistent sortiert die Bilder auf deinem iPhone, wählt passende Seiten und gestaltet daraus ein Fotobuch. Du änderst, was du möchtest.</p>
-    <div class="actions"><a class="button" href="#books" data-t="see">Bücher ansehen</a><span class="soon" data-t="soon">Bald für iPhone und iPad</span></div>
+    <div class="eye"><img src="assets/eye.png" alt="" width="606" height="498"></div>
+    <h1 data-t="h1">Fotos rein. Fertiges Buch raus.</h1>
+    <p class="lead" data-t="lead">Eyesistent erkennt deine Familie, liest Orte und Tage aus den Bildern und gestaltet das ganze Buch auf deinem iPhone. Du änderst nur noch, was du anders möchtest.</p>
+    <div class="actions"><a class="button" href="#books" data-t="see">Bücher ansehen</a><a class="plain" href="mailto:ozan.kocabas@eyesistent.com?subject=Eyesistent%20Photobooks" data-t="notify">Sag mir Bescheid, wenn es losgeht</a></div>
+    <p class="soon" data-t="soon">Bald für iPhone und iPad</p>
   </div>
-  <div class="eye"><img src="assets/eye.png" alt="" width="606" height="498"></div>
+  <div class="show"><figure class="phone"><video muted loop playsinline preload="none" width="480" height="1044" poster="assets/clips/auto.jpg" src="assets/clips/auto.mp4" data-label="vAuto" aria-label="Aufnahme aus der App: 31 Reisefotos werden ausgewählt, daraus entsteht ein Buch mit Einband, Reisekarte und Seiten."></video><button class="pause" type="button" data-label="pause" aria-label="Video anhalten oder abspielen"></button></figure>
+  <p class="caption" data-t="autoCap">31 Fotos, 20 Seiten, unter einer Minute. So lief es bei dieser Aufnahme, die hier gekürzt ist. Mit mehr Fotos dauert es länger.</p></div>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <h2 data-t="howH">Du suchst Fotos aus. Den Rest macht die App.</h2>
+  <ol class="steps">
+    <li><h3 data-t="h1a">Fotos auswählen</h3><p data-t="h1b">Ganze Tage oder Monate auf einmal: vom iPhone, aus Alben und Dateien oder aus dem Familientresor.</p></li>
+    <li><h3 data-t="h2a">Gestalten lassen</h3><p data-t="h2b">Unscharfe Bilder, Screenshots und fast gleiche Aufnahmen werden dir gezeigt. Dann ordnet die App nach Datum, Ort und Personen und füllt Einband und Seiten.</p></li>
+    <li><h3 data-t="h3a">Ansehen und bestellen</h3><p data-t="h3b">Blättere durch dein Buch, ändere, was du möchtest, und lass es drucken.</p></li>
+  </ol>
+  <p class="caption" data-t="plan">Die automatische Gestaltung gehört zu Eyesistent Basic und Premium. Bücher von Hand gestalten und Geschichten zeichnen kannst du auch ohne Abo.</p>
 </div></section>
 
 <section class="books" id="books"><div class="wrap">
   <h2 data-t="booksH">Für jede Erinnerung das passende Buch</h2>
   <p class="lead" data-t="booksP">Jede Buchart hat eigene Einbände und Seiten, die zum Anlass passen.</p>
-  <div class="shelf">
-    <article class="book"><img src="assets/baby-year.jpg" alt="" width="900" height="900" loading="lazy"><h3 data-t="b1">Babybücher</h3><p data-t="b1p">Das erste Jahr, Monat für Monat.</p></article>
-    <article class="book"><img src="assets/travel.jpg" alt="" width="330" height="192" loading="lazy"><h3 data-t="b2">Reisebücher</h3><p data-t="b2p">Mit einer Karte deiner Route, erstellt aus den Orten deiner Fotos.</p></article>
-    <article class="book"><img src="assets/baby-story.jpg" alt="" width="900" height="900" loading="lazy"><h3 data-t="b3">Geschichten</h3><p data-t="b3p">Gezeichnete Bücher, in denen deine Familie die Hauptrolle spielt.</p></article>
-    <article class="book wide"><img src="assets/wedding.jpg" alt="" width="960" height="560" loading="lazy"><h3 data-t="b4">Hochzeitsbücher</h3><p data-t="b4p">Eure Namen auf dem Einband, der ganze Tag im Buch.</p></article>
-    <article class="book wide"><img src="assets/christmas.jpg" alt="" width="960" height="560" loading="lazy"><h3 data-t="b5">Besondere Tage</h3><p data-t="b5p">Weihnachten, Geburtstag, Muttertag und Vatertag.</p></article>
+  <div class="jump"><a href="#baby" data-t="b1">Babybücher</a><a href="#travel" data-t="b2">Reisebuch</a><a href="#story" data-t="b3">Geschichten</a><a href="#wedding" data-t="b4">Hochzeitsbuch</a><a href="#christmas" data-t="b5">Weihnachten</a><a href="#valentines" data-t="b6">Valentinstag</a><a href="#mothers" data-t="b7">Muttertag</a><a href="#fathers" data-t="b8">Vatertag</a><a href="#birthday" data-t="b9">Geburtstag</a></div>
+</div></section>
+
+<section class="part" id="baby"><div class="wrap">
+  <h2 data-t="babyH">Das erste Jahr geht schnell. Halte es fest.</h2>
+  <p class="lead" data-t="babyP">Eyesistent erkennt dein Baby auch zwischen vielen anderen Fotos und ordnet die Bilder Monat für Monat.</p>
+  <div class="three">
+    <article><img src="assets/book-monthly.jpg" alt="" width="760" height="760" loading="lazy"><h3 data-t="ba1">Monatsbuch</h3><p data-t="ba1p">Ein Buch für einen Monat. Weitere Monate kannst du jederzeit ergänzen.</p></article>
+    <article><img src="assets/book-yearly.jpg" alt="" width="760" height="760" loading="lazy"><h3 data-t="ba2">Jahresbuch</h3><p data-t="ba2p">Ein ganzes Jahr mit deiner Familie in einem Band.</p></article>
+    <article><img src="assets/book-bundle.jpg" alt="" width="760" height="760" loading="lazy"><h3 data-t="ba3">12-Monats-Paket</h3><p data-t="ba3p">Zwölf kleine Bücher, eins für jeden Monat des ersten Jahres.</p></article>
   </div>
 </div></section>
 
-<section class="story" id="story"><div class="wrap">
+<section class="part" id="travel"><div class="wrap split">
   <div>
-    <h2 data-t="storyH">Eine Geschichte, vier Zeichenstile</h2>
-    <p class="lead" data-t="storyP">Du gibst der App Fotos deiner Familie. Sie zeichnet daraus Figuren und erzählt mit ihnen eine Geschichte, Seite für Seite.</p>
+    <h2 data-t="trH">Ein Reisebuch, das deine Route kennt</h2>
+    <p class="lead" data-t="trP">Die App liest aus deinen Fotos, wo du warst. Vorne im Buch steht die Karte deiner Reise mit Tagen, Orten, Ländern und Flaggen. Bei jedem neuen Ort zeigt eine kleine Karte den Weg dorthin.</p>
+    <ul class="facts"><li data-t="tr1">Vier Kartenbilder: Klassisch, Hell, Satellit und Hybrid.</li><li data-t="tr2">Routen mit dem Auto, zu Fuß oder mit dem Flugzeug.</li><li data-t="tr3">Einbände mit deinem Reiseziel, mit Stempeln oder Wahrzeichen.</li></ul>
+  </div>
+  <div class="show"><figure class="phone"><video muted loop playsinline preload="none" width="480" height="1044" poster="assets/clips/maps.jpg" src="assets/clips/maps.mp4" data-label="vMaps" aria-label="Aufnahme aus der App: Reisekarte mit Frankreich und Italien, danach Seiten mit Karten von Paris, Venedig und Rom."></video><button class="pause" type="button" data-label="pause" aria-label="Video anhalten oder abspielen"></button></figure></div>
+</div></section>
+
+<section class="story" id="story"><div class="wrap top">
+  <div>
+    <h2 data-t="storyH">Ein Bilderbuch, in dem deine Familie mitspielt</h2>
+    <p class="lead" data-t="storyP">Du gibst der App ein Foto von jeder Person. Sie zeichnet daraus Figuren und erzählt mit ihnen eine Geschichte, Seite für Seite und in einem von vier Stilen.</p>
     <fieldset class="styles"><legend data-t="pick">Wähle einen Stil</legend>
       <label><input type="radio" name="style" value="cartoon" checked><span data-t="s1">Handgemalt</span></label>
       <label><input type="radio" name="style" value="film"><span data-t="s2">Animationsfilm</span></label>
@@ -61,15 +87,73 @@
     <div class="look" data-style="blocks"><img class="page" src="assets/story-blocks-k21.jpg" alt="" width="900" height="900" loading="lazy"><img src="assets/story-blocks-k08.jpg" alt="" width="440" height="440" loading="lazy"><img src="assets/story-blocks-k19.jpg" alt="" width="440" height="440" loading="lazy"></div>
     <p class="tale" data-t="tale">Wusch! Ein Schneeball flog durch die Luft. „Getroffen!“, rief Emil, und die große Schneeballschlacht begann.</p>
   </div><p class="caption" data-t="cap">Drei Seiten aus unserem Weihnachtsbuch mit einer Beispielfamilie.</p></div>
+</div>
+<div class="wrap mine">
+  <h2 data-t="myH">Keine Familie bekommt dasselbe Buch</h2>
+  <p class="lead" data-t="myP">Namen, Augenfarbe, eure Stadt, der Tag der Geburt: Deine Angaben werden Teil der Geschichte. Und jede Seite kannst du mit deinen Wünschen verändern.</p>
+  <div class="three">
+    <article><div class="pair"><img src="assets/tale-dream.jpg" alt="" width="700" height="700" loading="lazy"><img src="assets/tale-gift.jpg" alt="" width="700" height="700" loading="lazy"></div><h3 data-t="my1">Das Wunschgeschenk</h3><p data-t="my1p">Erst träumt dein Kind davon, dann packt es genau dieses Geschenk aus.</p></article>
+    <article><img src="assets/tale-pyjamas.jpg" alt="" width="700" height="700" loading="lazy"><h3 data-t="my2">Eure Pyjamas</h3><p data-t="my2p">Du beschreibst sie, und die ganze Familie trägt sie in der Geschichte.</p></article>
+    <article><img src="assets/tale-wedding.jpg" alt="" width="700" height="700" loading="lazy"><h3 data-t="my3">Euer Hochzeitstag</h3><p data-t="my3p">Auch die Zeit, bevor dein Kind da war, kann im Buch stehen.</p></article>
+  </div>
+  <div class="split wishes">
+    <div><h3 data-t="wiH">Ein Wunsch für jede Seite</h3><p data-t="wiP">Schreib einfach dazu, was anders sein soll. Die App zeichnet die Seite danach neu. Gefällt dir die alte besser, holst du sie zurück.</p>
+      <ul class="bubbles"><li data-t="wi1">Papa trägt einen roten Schal.</li><li data-t="wi2">Auf dem Tisch steht ein Schokoladenkuchen.</li><li data-t="wi3">Draußen schneit es.</li></ul></div>
+    <div><h3 data-t="fiH">Mehr Figuren, mehr Familie</h3><p data-t="fiP">Hol Geschwister, Großeltern oder Freunde mit in die Geschichte, jeweils mit einem Foto. Gäste kannst du auf einzelnen Seiten dazuholen oder weglassen.</p>
+      <ul class="facts"><li data-t="fi1">Gefällt dir eine Figur nicht, lass sie neu zeichnen oder sag, was anders sein soll.</li><li data-t="fi2">Ändere den Text und verschiebe Seiten.</li><li data-t="fi3">Lass weg, was nicht zu euch passt.</li></ul></div>
+  </div>
+  <h3 class="big" data-t="stH">Drei Geschichten zum Anfangen</h3>
+  <div class="three">
+    <article><img src="assets/tale-year.jpg" alt="" width="700" height="700" loading="lazy"><h3 data-t="st1">Unser erstes Jahr</h3><p data-t="st1p">Von der Zeit vor der Geburt bis zur ersten Kerze.</p></article>
+    <article><img src="assets/tale-toddler.jpg" alt="" width="700" height="700" loading="lazy"><h3 data-t="st2">Weihnachten für Kleinkinder</h3><p data-t="st2p">Plätzchen, Schlittenfahrt und ein Brief an den Weihnachtsmann.</p></article>
+    <article><img src="assets/story-sketch-k21.jpg" alt="" width="900" height="900" loading="lazy"><h3 data-t="st3">Weihnachten für Kinder</h3><p data-t="st3p">Mit Schneeballschlacht und einem großen Weihnachtswunsch.</p></article>
+  </div>
 </div></section>
 
-<section class="how"><div class="wrap">
-  <h2 data-t="howH">In drei Schritten zum Buch</h2>
-  <ol class="steps">
-    <li><h3 data-t="h1a">Fotos auswählen</h3><p data-t="h1b">Vom iPhone, aus Alben und Dateien oder aus dem Familientresor.</p></li>
-    <li><h3 data-t="h2a">Gestalten lassen</h3><p data-t="h2b">Die App ordnet nach Datum, Ort und Personen und verteilt die Bilder auf die Seiten.</p></li>
-    <li><h3 data-t="h3a">Dein Buch daraus machen</h3><p data-t="h3b">Tausche Bilder, ändere Texte und wähle den Einband.</p></li>
-  </ol>
+<section class="part" id="wedding"><div class="wrap split">
+  <div>
+    <h2 data-t="weH">Euer Tag, mit allen, die dabei waren</h2>
+    <p class="lead" data-t="weP">Eure Namen und euer Datum stehen auf dem Einband, der ganze Tag steht im Buch. Mit dem Familientresor kommen auch die Fotos eurer Gäste hinein.</p>
+    <ul class="facts"><li data-t="we1">Eigene Hochzeitseinbände, mit Foto oder gezeichnet.</li><li data-t="we2">Die App erkennt das Brautpaar und die Gäste.</li><li data-t="we3">Softcover, Hardcover oder Layflat, bei dem Bilder über beide Seiten gehen.</li></ul>
+  </div>
+  <div class="collage"><img src="assets/wedding.jpg" alt="" width="960" height="560" loading="lazy"><img src="assets/wedding-day.jpg" alt="" width="700" height="700" loading="lazy"><img src="assets/wedding-dance.jpg" alt="" width="700" height="700" loading="lazy"></div>
+</div></section>
+
+<section class="part" id="days"><div class="wrap">
+  <h2 data-t="daH">Geschenke für die besonderen Tage</h2>
+  <p class="lead" data-t="daP">Sag der App, um wen es geht. Sie sucht die Fotos mit dieser Person heraus.</p>
+  <div class="days">
+    <article id="christmas"><img src="assets/christmas.jpg" alt="" width="960" height="560" loading="lazy"><h3 data-t="da1">Weihnachtsbuch</h3><p data-t="da1p">Vom ersten Advent bis zum Auspacken, mit Kranz, Strickmuster oder Winterdorf auf dem Einband.</p></article>
+    <article id="valentines"><img src="assets/book-valentines.jpg" alt="" width="960" height="560" loading="lazy"><h3 data-t="da2">Valentinsbuch</h3><p data-t="da2p">Eure Geschichte zu zweit, mit euren Namen im Herz.</p></article>
+    <article id="mothers"><img src="assets/book-mothers.jpg" alt="" width="960" height="560" loading="lazy"><h3 data-t="da3">Muttertagsbuch</h3><p data-t="da3p">Mama und du, mit Blumen auf dem Einband.</p></article>
+    <article id="fathers"><img src="assets/book-fathers.jpg" alt="" width="960" height="560" loading="lazy"><h3 data-t="da4">Vatertagsbuch</h3><p data-t="da4p">Papa und du, als Hemd mit Fliege, im Karo oder vor den Bergen.</p></article>
+    <article id="birthday"><div class="bday"><span></span><span></span><div><img src="assets/birthday.jpg" alt="" width="700" height="700" loading="lazy"><b data-t="bdCover">Mia wird eins</b></div></div><h3 data-t="da5">Geburtstagsbuch</h3><p data-t="da5p">Für den ersten und jeden weiteren Geburtstag, mit Namen auf dem Einband.</p></article>
+  </div>
+</div></section>
+
+<section class="features" id="features"><div class="wrap">
+  <h2 data-t="feH">Das steckt in der App</h2>
+  <div class="split feature">
+    <div><h3 class="big" data-t="f1">Sie erkennt, wer auf dem Foto ist</h3><p class="lead" data-t="f1p">Gib einem Gesicht einmal einen Namen. Danach findet Eyesistent die Person in deinen Fotos, auch im nächsten Buch. Du entscheidest, wer die Hauptrolle bekommt und wer draußen bleibt.</p><p class="note" data-t="f1n">Das passiert nur auf deinem iPhone. Gesichtsdaten werden nie hochgeladen.</p></div>
+    <figure class="faces" id="faces"><img src="assets/family.jpg" alt="Beispielfamilie im Park, die drei Gesichter sind umrahmt und tragen Namen" data-alt="faAlt" width="1100" height="825" loading="lazy"><span style="left:30.1%;top:15.8%;width:22.2%;height:29.6%"><b>Tom</b></span><span style="left:43.5%;top:45.6%;width:14.6%;height:19.4%"><b>Mia</b></span><span style="left:54.5%;top:40.9%;width:19.9%;height:26.6%"><b>Anna</b></span></figure>
+  </div>
+  <div class="split feature turn">
+    <div><h3 class="big" data-t="f2">Kartenstempel für jeden Ort</h3><p class="lead" data-t="f2p">Ein Tipp, und auf der Seite liegt eine kleine Karte von dem Ort, an dem das Foto entstand. Rund, eckig oder als Polaroid. Die App legt sie so, dass kein Gesicht verdeckt wird.</p><p class="note" data-t="f2n">Dazu gibt es Stempel für Datum und Wetter.</p></div>
+    <div class="show"><figure class="phone"><video muted loop playsinline preload="none" width="480" height="1044" poster="assets/clips/stamp.jpg" src="assets/clips/stamp.mp4" data-label="vStamp" aria-label="Aufnahme aus der App: Ein Kartenstempel von Paris wird auf eine Seite gelegt, wird zum Polaroid und wechselt auf Satellit."></video><button class="pause" type="button" data-label="pause" aria-label="Video anhalten oder abspielen"></button></figure></div>
+  </div>
+  <div class="split feature">
+    <div><h3 class="big" data-t="f3">Ein Einband, den es nur einmal gibt</h3><p class="lead" data-t="f3p">Beschreibe in eigenen Worten, was auf dem Einband sein soll, und die KI zeichnet es. Wenn du möchtest, gibst du bis zu drei Fotos dazu. Danach sagst du einfach: „Mach das Boot rot.“</p><p class="note" data-t="f3n">Oder du wählst einen der fertigen Einbände, mit einem, zwei oder drei Fotos, als Collage oder gezeichnet.</p></div>
+    <div class="show"><figure class="phone"><video muted loop playsinline preload="none" width="480" height="1044" poster="assets/clips/aicover.jpg" src="assets/clips/aicover.mp4" data-label="vCover" aria-label="Aufnahme aus der App: In das Feld für den KI-Einband wird ein Aquarell von Positano bei Sonnenuntergang eingetippt."></video><button class="pause" type="button" data-label="pause" aria-label="Video anhalten oder abspielen"></button></figure></div>
+  </div>
+  <div class="split feature turn">
+    <div><h3 class="big" data-t="f4">Ein Tipp auf „Mischen“, eine neue Seite</h3><p class="lead" data-t="f4p">Der Editor zeigt dir sofort die nächste passende Anordnung. Wer mehr will, verschiebt, dreht und schneidet jedes Bild selbst zu.</p><ul class="facts"><li data-t="f4a">14 Fotofilter und 9 Schriften.</li><li data-t="f4b">Farben, Rahmen, Titel und Bildunterschriften.</li><li data-t="f4c">Jeder Schritt lässt sich rückgängig machen.</li></ul></div>
+    <div class="show"><figure class="phone"><video muted loop playsinline preload="none" width="480" height="1044" poster="assets/clips/shuffle.jpg" src="assets/clips/shuffle.mp4" data-label="vShuffle" aria-label="Aufnahme aus der App: Mit der Taste Mischen wechselt eine Seite mit Parisfotos mehrmals die Anordnung."></video><button class="pause" type="button" data-label="pause" aria-label="Video anhalten oder abspielen"></button></figure></div>
+  </div>
+  <div class="split feature">
+    <div><h3 class="big" data-t="f5">Sag AIsistent, was du möchtest</h3><p class="lead" data-t="f5p">„Schreib den Titel Paris im Frühling auf diese Seite und mach alle Karten hell.“ Der Chat antwortet nicht nur, er ändert dein Buch. Er ist auf jeder Seite der App dabei.</p></div>
+    <div class="show"><figure class="phone"><video muted loop playsinline preload="none" width="480" height="1044" poster="assets/clips/chat.jpg" src="assets/clips/chat.mp4" data-label="vChat" aria-label="Aufnahme aus der App: Im Chat wird ein Titel und eine helle Karte gewünscht, danach zeigt die Buchseite beides."></video><button class="pause" type="button" data-label="pause" aria-label="Video anhalten oder abspielen"></button></figure></div>
+  </div>
+  <p class="caption" data-t="ai">Die Familie in den Beispielfotos gibt es nicht. Die Bilder sind mit KI gemacht, die Aufnahmen aus der App sind echt und gekürzt.</p>
 </div></section>
 
 <section class="vault" id="vault"><div class="wrap">
@@ -104,10 +188,11 @@
 
 <section class="end"><div class="wrap">
   <svg class="lid" viewBox="0 0 380 60" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#F07878"/><stop offset=".28" stop-color="#E8AD45"/><stop offset=".55" stop-color="#35BFC0"/><stop offset=".76" stop-color="#4285E8"/><stop offset="1" stop-color="#8057D8"/></linearGradient></defs><path d="M6 8 Q190 88 374 8" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round"/></svg>
-  <h2 data-t="endH">Bald im App Store</h2><p class="lead" data-t="endP">Eyesistent Photobooks erscheint für iPhone und iPad, auf Deutsch, Englisch und Polnisch.</p>
+  <h2 data-t="endH">Bald im App Store</h2><p class="lead" data-t="endP">Eyesistent Photobooks erscheint für iPhone und iPad, in 32 Sprachen. Schreib uns kurz, dann sagen wir dir Bescheid, sobald es losgeht.</p>
+  <a class="button" href="mailto:ozan.kocabas@eyesistent.com?subject=Eyesistent%20Photobooks" data-t="notify">Sag mir Bescheid, wenn es losgeht</a>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Eyesistent</span><a href="impressum.html" data-t="imprint">Impressum</a><a href="datenschutz.html" data-t="policy">Datenschutz</a></div></footer>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
