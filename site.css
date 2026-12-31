@@ -128,7 +128,8 @@ footer .wrap { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span { margi
 .sort { display:block; width:min(760px,100%); height:auto; margin:36px auto 0; }
 .how .lead { margin-top:18px; }
 .mine figure { margin:0; } .mine figcaption { margin-top:16px; font-size:18px; font-weight:600; }
-.mine .origin { margin-bottom:clamp(72px,9vw,120px); } .four { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .four img { border-radius:14px; display:block; }
+.mine .origin { margin-bottom:clamp(72px,9vw,120px); } .four { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .four img { border-radius:14px; display:block; } .four small { display:block; margin-top:6px; font-size:15px; color:var(--soft-night); }
+.avatars { margin-bottom:clamp(72px,9vw,120px); } .avatars article { padding-top:20px; border-top:1px solid #33405E; }
 .mine .wishes { margin-bottom:0; } .asked + .caption { margin-bottom:clamp(56px,7vw,96px); } .asked figcaption { max-width:22em; }
 .asked .say { background:var(--violet); color:#fff; width:fit-content; padding:12px 18px; border-radius:6px 20px 20px 20px; }
 @media (max-width:860px) {
