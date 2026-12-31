@@ -45,12 +45,6 @@ select { font:inherit; font-size:16px; color:inherit; background:transparent; bo
 
 .books { padding-top:clamp(56px,7vw,100px); }
 .books .lead { margin-top:14px; }
-.bday { width:100%; aspect-ratio:12/7; object-fit:cover; border-radius:20px; }
-.bday { position:relative; overflow:hidden; background:linear-gradient(#FCEFD2,#F3D9A4); container-type:inline-size; }
-.bday > * { position:absolute; width:40%; aspect-ratio:1; left:30%; top:16%; box-shadow:0 1cqw 3cqw rgba(60,40,10,.28); }
-.bday span:nth-child(1) { background:radial-gradient(circle,#fff 18%,transparent 20%) 0 0/5cqw 5cqw,#EF8E7E; left:5%; rotate:-7deg; scale:.86; } .bday span:nth-child(2) { background:repeating-linear-gradient(90deg,#4AA9B0 0 3cqw,#5DBBC0 3cqw 6cqw); left:55%; rotate:7deg; scale:.86; }
-.bday div { background:#FFFDF8; display:grid; grid-template-rows:1fr auto; justify-items:center; padding:2.4cqw; } .bday img { width:auto; height:27cqw; aspect-ratio:1; border-radius:50%; object-fit:cover; object-position:50% 80%; }
-.bday b { font:italic 600 4cqw/1.5 Georgia,serif; color:#17233F; white-space:nowrap; }
 
 .features { padding:clamp(56px,7vw,100px) 0 0; }
 .features .wrap > .caption { margin-top:56px; }
@@ -98,7 +92,7 @@ footer .wrap { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span { margi
 .arrow { width:50px; height:50px; border:1px solid var(--line); border-radius:16px; background:var(--card); color:var(--ink); font-family:inherit; font-size:32px; line-height:1; padding:0 0 6px; cursor:pointer; } .arrow:hover { border-color:var(--violet); }
 .shelf,.looks { display:flex; list-style:none; margin:0; padding:0; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; } .shelf::-webkit-scrollbar,.looks::-webkit-scrollbar { display:none; }
 .shelf { --edge:max(clamp(18px,4vw,40px),calc(50vw - 550px)); gap:22px; margin:34px calc(50% - 50vw) 0; padding:4px var(--edge) 8px; scroll-padding-left:var(--edge); }
-.shelf li { flex:0 0 min(290px,72vw); scroll-snap-align:start; } .shelf li > img,.bday { width:100%; aspect-ratio:1; object-fit:cover; border-radius:22px; }
+.shelf li { flex:0 0 min(290px,72vw); scroll-snap-align:start; } .shelf li > img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:22px; }
 .shelf h3 { margin:16px 0 4px; } .shelf p { color:var(--soft); font-size:17px; }
 .phones li { flex-basis:min(280px,70vw); } .phones .phone { width:100%; box-shadow:none; border-radius:46px; padding:9px; } .phones .phone img { border-radius:38px; }
 
