@@ -112,7 +112,7 @@ footer .wrap { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span { margi
 @media (max-width:860px) {
   nav { display:none; }
   .hero .wrap,.split,.vault .wrap,.us .wrap,.two,.story .wrap { grid-template-columns:1fr; }
-    .head .arrows { display:none; } .beside { grid-template-columns:1fr; gap:18px; } .story .wrap { gap:28px; } .story .phone { width:200px; margin:0 auto; order:2; border-radius:35px; padding:7px; } .story .phone img { border-radius:29px; }
+    .head .arrows { display:none; } .beside { grid-template-columns:1fr; gap:18px; } .story .wrap { gap:28px; } .story .phone { width:260px; margin:0 auto; order:2; border-radius:35px; padding:7px; } .story .phone img { border-radius:29px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 .how .split { grid-template-columns:.9fr 1.1fr; margin-top:36px; } .sort { display:block; width:100%; height:auto; }
