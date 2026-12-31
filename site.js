@@ -3,8 +3,6 @@
 const TEXTS = {
   en: {
     title: "Eyesistent Photobooks – photos in, finished book out",
-    myCap: "Examples, drawn with AI.",
-    phH: "And this is how you become the characters",
     vSort: "Animation: blurry and duplicate pictures fade from a wall of photos, faces are framed, and the best pictures land in an open photo book.",
     howP: "You don't have to search or sort anything first.",
     navFeat: "Features",
@@ -22,7 +20,7 @@ const TEXTS = {
     h3b: "Cover and pages are already filled. You can change everything.",
     plan: "Automatic design is part of Eyesistent Basic and Premium. You can design books by hand and create stories without a subscription.",
     booksH: "The right book for every memory",
-    booksP: "Ten books, each with its own covers and pages.",
+    booksP: "Thirteen books, each with its own covers and pages.",
     b2: "Travel book",
     b4: "Wedding book",
     ba1: "Monthly book",
@@ -32,11 +30,7 @@ const TEXTS = {
     ba3: "12-month bundle",
     ba3p: "Twelve small books for the first year.",
     storyH: "A picture book your family plays in",
-    storyP: "Pick a story and swipe left or right: the same page, with different characters each time.",
-    wiH: "A wish for every page",
-    wi1: "Dad wears a red scarf, and there is a chocolate cake on the table.",
-    wi2: "Grandma and the big sister are there too.",
-    fiH: "More characters, more family",
+    storyP: "Swipe to see how one photo becomes characters.",
     st1: "Our first year",
     st2: "Christmas, ages 1–3",
     st3: "Christmas, ages 3–12",
@@ -108,19 +102,20 @@ const TEXTS = {
     mailB: "Hello Eyesistent,\n\nI would like early access. Please email me at this address as soon as the app is available.\n\nBest wishes",
     b2p: "With a trip map, routes and stamps.",
     b4p: "Your day, with your guests’ photos too.",
-    c1h: "One photo is enough",
-    c1p: "Only one photo per person and style goes to the AI service. The character stays saved with the family member, so the next book in the same style needs no new photo. The service doesn’t train with it and deletes it after 30 days at most.",
-    c2p: "Write what should be different, and the app draws the page again.",
-    c3p: "Bring brothers and sisters, grandparents or friends into the story.",
+    c1p: "Only one photo per person and style goes to the AI service. The next book uses the same character again. The service doesn’t train with the photo and deletes it after 30 days at most.",
     f0: "A map of your trip",
     f0p: "With places, countries and routes, read from your photos.",
     prev: "Back",
     next: "Next",
+    st1p: "Picture book: from the time before the birth to the first candle.",
+    st2p: "Picture book: cookies, sledges and snow.",
+    st3p: "Picture book: with a snowball fight and one big wish.",
+    ph1: "Your photo",
+    li1: "Write a wish for any page, bring in grandparents or friends, and change the words and the font.",
+    vStory: "Recording from the app: choosing a style, scrolling through the story pages, writing a wish and changing the font.",
   },
   pl: {
     title: "Eyesistent Photobooks – wkładasz zdjęcia, wychodzi gotowa książka",
-    myCap: "Przykłady narysowane przez AI.",
-    phH: "A tak stajecie się postaciami",
     vSort: "Animacja: spośród wielu zdjęć znikają nieostre i podwójne, twarze dostają ramki, a najlepsze zdjęcia trafiają do otwartej książki.",
     howP: "Nie musisz niczego szukać ani wcześniej sortować.",
     navFeat: "Funkcje",
@@ -138,7 +133,7 @@ const TEXTS = {
     h3b: "Okładka i strony są już wypełnione. Wszystko możesz zmienić.",
     plan: "Automatyczne projektowanie jest częścią Eyesistent Basic i Premium. Książki możesz projektować ręcznie i tworzyć bajki także bez abonamentu.",
     booksH: "Książka na każde wspomnienie",
-    booksP: "Dziesięć książek, każda z własnymi okładkami i stronami.",
+    booksP: "Trzynaście książek, każda z własnymi okładkami i stronami.",
     b2: "Książka z podróży",
     b4: "Książka ślubna",
     ba1: "Książka miesiąca",
@@ -148,11 +143,7 @@ const TEXTS = {
     ba3: "Pakiet 12 miesięcy",
     ba3p: "Dwanaście małych książek na pierwszy rok.",
     storyH: "Książka z obrazkami, w której gra Twoja rodzina",
-    storyP: "Wybierz historię i przesuwaj w lewo lub w prawo: ta sama strona, za każdym razem z innymi postaciami.",
-    wiH: "Życzenie do każdej strony",
-    wi1: "Tata ma czerwony szalik, a na stole stoi tort czekoladowy.",
-    wi2: "Babcia i starsza siostra też są z nami.",
-    fiH: "Więcej postaci, więcej rodziny",
+    storyP: "Przesuń i zobacz, jak jedno zdjęcie zmienia się w postacie.",
     st1: "Nasz pierwszy rok",
     st2: "Boże Narodzenie, 1–3 lata",
     st3: "Boże Narodzenie, 3–12 lat",
@@ -224,14 +215,17 @@ const TEXTS = {
     mailB: "Dzień dobry,\n\nproszę o wczesny dostęp. Napiszcie na ten adres e-mail, gdy aplikacja będzie dostępna.\n\nPozdrawiam",
     b2p: "Z mapą podróży, trasami i pieczątkami.",
     b4p: "Wasz dzień, także ze zdjęciami gości.",
-    c1h: "Wystarczy jedno zdjęcie",
-    c1p: "Do usługi AI trafia tylko jedno zdjęcie na osobę i styl. Postać zostaje zapisana przy członku rodziny, więc następna książka w tym samym stylu nie wymaga nowego zdjęcia. Usługa nie trenuje na nim i usuwa je najpóźniej po 30 dniach.",
-    c2p: "Napisz, co ma być inaczej, a aplikacja narysuje stronę na nowo.",
-    c3p: "Dodaj do historii rodzeństwo, dziadków lub przyjaciół.",
+    c1p: "Do usługi AI trafia tylko jedno zdjęcie na osobę i styl. Następna książka użyje tej samej postaci. Usługa nie trenuje na zdjęciu i usuwa je najpóźniej po 30 dniach.",
     f0: "Mapa Twojej podróży",
     f0p: "Z miejscami, krajami i trasami, odczytanymi z Twoich zdjęć.",
     prev: "Wstecz",
     next: "Dalej",
+    st1p: "Bajka: od czasu przed narodzinami do pierwszej świeczki.",
+    st2p: "Bajka: pierniczki, sanki i śnieg.",
+    st3p: "Bajka: z bitwą na śnieżki i jednym wielkim życzeniem.",
+    ph1: "Twoje zdjęcie",
+    li1: "Napisz życzenie do każdej strony, dodaj dziadków lub przyjaciół i zmieniaj tekst oraz czcionkę.",
+    vStory: "Nagranie z aplikacji: wybór stylu, przeglądanie stron bajki, wpisanie życzenia i zmiana czcionki.",
   },
 };
 const parts = [...document.querySelectorAll("[data-t]")];
@@ -259,35 +253,6 @@ for (const arrow of document.querySelectorAll(".arrow")) arrow.onclick = () => {
   const step = row.children[1].offsetLeft - row.children[0].offsetLeft;
   row.scrollBy({ left: arrow.dataset.by * step, behavior: calm });
 };
-
-// The story: pick a tale and a page, swipe through the four drawing styles.
-const LOOKS = ["cartoon", "film", "blocks", "sketch"], MINE = ["painted", "film", "blocks", "pencil"];
-const TALES = { year: ["p24", "p07", "p13", "p16"], toddler: ["c09", "c08", "c05", "c12"], kid: ["k21", "k19", "k08", "k15"] };
-const looks = document.getElementById("looks"), slides = [...looks.children], pages = document.getElementById("pages"), mine = document.getElementById("mine");
-let tale = "year", page = "p24", look = 0;
-const art = (p, l, small) => `assets/tales/${tale}-${p}-${LOOKS[l]}${small ? "-s" : ""}.jpg`;
-function draw() {
-  slides.forEach((s, i) => { s.classList.toggle("on", i === look); const img = s.firstElementChild; if (img.getAttribute("src") !== art(page, i)) img.src = art(page, i); });
-  pages.replaceChildren(...TALES[tale].map((p, i) => {
-    const b = document.createElement("button"), img = new Image(180, 180);
-    b.type = "button"; b.ariaLabel = String(i + 1); b.ariaPressed = String(p === page); img.src = art(p, look, true); img.alt = ""; b.append(img);
-    b.onclick = () => { page = p; draw(); pages.children[i].focus({ preventScroll: true }); };
-    return b;
-  }));
-  mine.src = `assets/mine-${MINE[look]}.jpg`;
-}
-looks.addEventListener("scroll", () => {
-  const middle = looks.scrollLeft + looks.clientWidth / 2;
-  const near = slides.map(s => Math.abs(s.offsetLeft + s.offsetWidth / 2 - middle)), i = near.indexOf(Math.min(...near));
-  if (i !== look) { look = i; draw(); }
-}, { passive: true });
-slides.forEach((s, i) => { s.onclick = () => { if (i !== look) looks.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - looks.clientWidth / 2, behavior: calm }); }; });
-for (const b of document.querySelectorAll("#tales button")) b.onclick = () => {
-  tale = b.dataset.tale; page = TALES[tale][0];
-  for (const o of document.querySelectorAll("#tales button")) o.ariaPressed = String(o === b);
-  draw();
-};
-draw();
 
 const faces = document.getElementById("faces"); faces.classList.add("wait");
 new IntersectionObserver(([e]) => faces.classList.toggle("wait", !e.isIntersecting), { threshold: .5 }).observe(faces);

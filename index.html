@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://eyesistent.com/">
 <link rel="icon" href="assets/eye-small.png"><link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="theme-color" content="#F8F7F4">
-<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="site.css?v=9">
 </head>
 <body>
 <header><div class="wrap">
@@ -50,11 +50,14 @@
 </div></section>
 
 <section class="books" id="books"><div class="wrap">
-  <div class="head"><div><h2 data-t="booksH">Für jede Erinnerung das passende Buch</h2><p class="lead" data-t="booksP">Zehn Bücher, jedes mit eigenen Einbänden und Seiten.</p></div><div class="arrows"><button type="button" class="arrow" data-by="-1" aria-label="Zurück">‹</button><button type="button" class="arrow" data-by="1" aria-label="Weiter">›</button></div></div>
+  <div class="head"><div><h2 data-t="booksH">Für jede Erinnerung das passende Buch</h2><p class="lead" data-t="booksP">Dreizehn Bücher, jedes mit eigenen Einbänden und Seiten.</p></div><div class="arrows"><button type="button" class="arrow" data-by="-1" aria-label="Zurück">‹</button><button type="button" class="arrow" data-by="1" aria-label="Weiter">›</button></div></div>
   <ul class="shelf" tabindex="0">
     <li><img src="assets/book-monthly.jpg" alt="" width="760" height="760" loading="lazy"><h3 data-t="ba1">Monatsbuch</h3><p data-t="ba1p">Ein Buch für einen Monat mit deinem Baby.</p></li>
     <li><img src="assets/book-yearly.jpg" alt="" width="760" height="760" loading="lazy"><h3 data-t="ba2">Jahresbuch</h3><p data-t="ba2p">Ein ganzes Jahr mit deiner Familie.</p></li>
     <li><img src="assets/book-bundle.jpg" alt="" width="760" height="760" loading="lazy"><h3 data-t="ba3">12-Monats-Paket</h3><p data-t="ba3p">Zwölf kleine Bücher für das erste Jahr.</p></li>
+    <li><img src="assets/tales/year-p24-film.jpg" alt="" width="820" height="820" loading="lazy"><h3 data-t="st1">Unser erstes Jahr</h3><p data-t="st1p">Bilderbuch: von der Zeit vor der Geburt bis zur ersten Kerze.</p></li>
+    <li><img src="assets/tales/toddler-c09-cartoon.jpg" alt="" width="820" height="820" loading="lazy"><h3 data-t="st2">Weihnachten, 1–3 Jahre</h3><p data-t="st2p">Bilderbuch: Plätzchen, Schlitten und Schnee.</p></li>
+    <li><img src="assets/tales/kid-k21-film.jpg" alt="" width="820" height="820" loading="lazy"><h3 data-t="st3">Weihnachten, 3–12 Jahre</h3><p data-t="st3p">Bilderbuch: mit Schneeballschlacht und einem großen Wunsch.</p></li>
     <li><img src="assets/book-travel.jpg" alt="" width="760" height="760" loading="lazy"><h3 data-t="b2">Reisebuch</h3><p data-t="b2p">Mit Reisekarte, Routen und Stempeln.</p></li>
     <li><img src="assets/wedding.jpg" alt="" width="960" height="560" loading="lazy"><h3 data-t="b4">Hochzeitsbuch</h3><p data-t="b4p">Euer Tag, auch mit den Fotos eurer Gäste.</p></li>
     <li><img src="assets/christmas.jpg" alt="" width="960" height="560" loading="lazy"><h3 data-t="da1">Weihnachtsbuch</h3><p data-t="da1p">Vom ersten Advent bis zum Auspacken.</p></li>
@@ -66,28 +69,23 @@
 </div></section>
 
 <section class="story" id="story"><div class="wrap">
-  <h2 data-t="storyH">Ein Bilderbuch, in dem deine Familie mitspielt</h2>
-  <p class="lead" data-t="storyP">Wähle eine Geschichte und wische nach links oder rechts: Dieselbe Seite, jedes Mal mit anderen Figuren.</p>
-  <div class="tales" id="tales" role="group"><button type="button" data-tale="year" aria-pressed="true" data-t="st1">Unser erstes Jahr</button><button type="button" data-tale="toddler" aria-pressed="false" data-t="st2">Weihnachten, 1–3 Jahre</button><button type="button" data-tale="kid" aria-pressed="false" data-t="st3">Weihnachten, 3–12 Jahre</button></div>
-</div>
-<div class="stage">
-  <ul class="looks" id="looks" tabindex="0">
-    <li><img src="assets/tales/year-p24-cartoon.jpg" alt="" width="820" height="820"><span data-t="s1">Cartoon</span></li>
-    <li><img src="assets/tales/year-p24-film.jpg" alt="" width="820" height="820"><span data-t="s2">Animationsfilm</span></li>
-    <li><img src="assets/tales/year-p24-blocks.jpg" alt="" width="820" height="820" loading="lazy"><span data-t="s4">Blockwelt</span></li>
-    <li><img src="assets/tales/year-p24-sketch.jpg" alt="" width="820" height="820" loading="lazy"><span data-t="s3">Bleistiftskizze</span></li>
-  </ul>
-  <div class="arrows"><button type="button" class="arrow" data-by="-1" aria-label="Zurück">‹</button><button type="button" class="arrow" data-by="1" aria-label="Weiter">›</button></div>
-</div>
-<div class="wrap">
-  <div class="pages" id="pages"></div>
-  <h3 class="big" data-t="phH">Und so werdet ihr zu den Figuren</h3>
-  <ul class="become">
-    <li><div class="turned"><img src="assets/mine-photo.jpg" alt="" width="700" height="700" loading="lazy"><img id="mine" src="assets/mine-painted.jpg" alt="" width="440" height="440" loading="lazy"></div><h3 data-t="c1h">Ein Foto genügt</h3><p data-t="c1p">Pro Person und Stil geht nur ein Foto an den KI-Dienst. Die Figur bleibt beim Familienmitglied gespeichert, das nächste Buch im selben Stil braucht kein neues Foto. Der Dienst trainiert nicht damit und löscht es nach höchstens 30 Tagen.</p></li>
-    <li><div class="asked"><img src="assets/wish-after.jpg" alt="" width="800" height="800" loading="lazy"><b data-t="wi1">Papa trägt einen roten Schal, und auf dem Tisch steht ein Schokoladenkuchen.</b></div><h3 data-t="wiH">Ein Wunsch für jede Seite</h3><p data-t="c2p">Schreib dazu, was anders sein soll, und die App zeichnet die Seite neu.</p></li>
-    <li><div class="asked"><img src="assets/wish-guests.jpg" alt="" width="800" height="800" loading="lazy"><b data-t="wi2">Oma und die große Schwester sind auch dabei.</b></div><h3 data-t="fiH">Mehr Figuren, mehr Familie</h3><p data-t="c3p">Hol Geschwister, Großeltern oder Freunde in die Geschichte.</p></li>
-  </ul>
-  <p class="caption" data-t="myCap">Beispiele, mit KI gezeichnet.</p>
+  <figure class="phone"><img src="assets/gif/story.gif" alt="Aufnahme aus der App: Stil wählen, durch die Seiten der Geschichte blättern, einen Wunsch aufschreiben und die Schrift ändern." data-alt="vStory" width="360" height="783" loading="lazy"></figure>
+  <div>
+    <h2 data-t="storyH">Ein Bilderbuch, in dem deine Familie mitspielt</h2>
+    <p class="lead" data-t="storyP">Wische und sieh, wie aus einem Foto Figuren werden.</p>
+    <div class="beside"><div class="stage">
+      <ul class="looks" tabindex="0">
+        <li><img src="assets/mine-photo.jpg" alt="" width="440" height="440" loading="lazy"><span data-t="ph1">Dein Foto</span></li>
+        <li><img src="assets/mine-painted.jpg" alt="" width="440" height="440" loading="lazy"><span data-t="s1">Cartoon</span></li>
+        <li><img src="assets/mine-film.jpg" alt="" width="440" height="440" loading="lazy"><span data-t="s2">Animationsfilm</span></li>
+        <li><img src="assets/mine-blocks.jpg" alt="" width="440" height="440" loading="lazy"><span data-t="s4">Blockwelt</span></li>
+        <li><img src="assets/mine-pencil.jpg" alt="" width="440" height="440" loading="lazy"><span data-t="s3">Bleistiftskizze</span></li>
+      </ul>
+      <div class="arrows"><button type="button" class="arrow" data-by="-1" aria-label="Zurück">‹</button><button type="button" class="arrow" data-by="1" aria-label="Weiter">›</button></div>
+    </div>
+    <div><p class="more-story" data-t="li1">Schreib zu jeder Seite einen Wunsch, hol Großeltern oder Freunde dazu und ändere Texte und Schrift.</p>
+    <p class="caption" data-t="c1p">Pro Person und Stil geht nur ein Foto an den KI-Dienst. Das nächste Buch nutzt dieselbe Figur wieder. Der Dienst trainiert nicht mit dem Foto und löscht es nach höchstens 30 Tagen.</p></div></div>
+  </div>
 </div></section>
 
 <section class="features" id="features"><div class="wrap">
@@ -138,6 +136,6 @@
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Eyesistent</span><a href="impressum.html" data-t="imprint">Impressum</a><a href="datenschutz.html" data-t="policy">Datenschutz</a></div></footer>
-<script src="site.js?v=8"></script>
+<script src="site.js?v=9"></script>
 </body>
 </html>
