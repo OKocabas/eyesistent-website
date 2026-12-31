@@ -2,6 +2,8 @@
 // German is in the page itself; the other languages replace it.
 const TEXTS = {
   en: {
+    v2: "In the app you swipe through all the photos and see who took them, when and where.",
+    vVault: "Recording from the app: the photos of all guests in the Family Vault, then each photo full screen to swipe, with name, date and place.",
     title: "Eyesistent Photobooks – photos in, finished book out",
     vSort: "Animation: blurry and duplicate pictures fade from a wall of photos, faces are framed, and the best pictures land in an open photo book.",
     howP: "You don't have to search or sort anything first.",
@@ -114,6 +116,8 @@ const TEXTS = {
     stCap: "The pictures come from the app’s own templates; the changed pages in the clip are examples. In your book, it draws your family in their place.",
   },
   pl: {
+    v2: "W aplikacji przeglądasz wszystkie zdjęcia i widzisz, kto je zrobił, kiedy i gdzie.",
+    vVault: "Nagranie z aplikacji: zdjęcia wszystkich gości w rodzinnym sejfie, potem każde zdjęcie na pełnym ekranie, z imieniem, datą i miejscem.",
     title: "Eyesistent Photobooks – wkładasz zdjęcia, wychodzi gotowa książka",
     vSort: "Animacja: spośród wielu zdjęć znikają nieostre i podwójne, twarze dostają ramki, a najlepsze zdjęcia trafiają do otwartej książki.",
     howP: "Nie musisz niczego szukać ani wcześniej sortować.",
