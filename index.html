@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://eyesistent.com/">
 <link rel="icon" href="assets/eye-small.png"><link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="theme-color" content="#F8F7F4">
-<link rel="stylesheet" href="site.css?v=16">
+<link rel="stylesheet" href="site.css?v=17">
 </head>
 <body>
 <header><div class="wrap">
@@ -27,8 +27,8 @@
     <div class="eye"><img src="assets/gif/eye.webp" alt="" width="384" height="316"></div>
     <h1 data-t="h1">Fotos rein. Fertiges Buch raus.</h1>
     <p class="lead" data-t="lead">Gib Eyesistent Hunderte Fotos auf einmal. Die App erkennt deine Familie, sortiert, sucht die guten Bilder heraus und gestaltet das ganze Buch auf deinem iPhone.</p>
-    <div class="actions"><a class="button early" href="mailto:ozan.kocabas@eyesistent.com?subject=Early%20Access&amp;body=Hallo%20Eyesistent%2C%0D%0A%0D%0Aich%20m%C3%B6chte%20Early%20Access.%20Bitte%20schreibt%20mir%20an%20diese%20E-Mail-Adresse%2C%20sobald%20die%20App%20verf%C3%BCgbar%20ist.%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe" data-t="early">Early Access sichern</a><a class="plain" href="#books" data-t="see">Bücher ansehen</a></div>
-    <p class="caption" data-t="earlyN">Schick uns die fertige E-Mail ab. Wir schreiben dir, sobald die App da ist.</p>
+    <div class="actions"><a class="button" href="mailto:ozan.kocabas@eyesistent.com?subject=Early%20Access" data-form="early" data-t="early">Early Access sichern</a><a class="plain" href="#books" data-t="see">Bücher ansehen</a></div>
+    <p class="caption" data-t="earlyN">Trag deine E-Mail-Adresse ein. Wir schreiben dir, sobald die App da ist.</p>
     <p class="soon" data-t="soon">Bald für iPhone und iPad</p>
   </div>
   <div class="show"><figure class="phone"><img src="assets/gif/auto.gif" alt="Aufnahme aus der App: 31 Reisefotos werden ausgewählt, daraus entsteht ein Buch mit Einband, Reisekarte und Seiten." data-alt="vAuto" width="360" height="783"></figure>
@@ -123,16 +123,35 @@
   <img src="assets/founders.jpg" alt="Die Inhaber von Eyesistent" data-alt="usAlt" width="1024" height="1180" loading="lazy">
   <div><h2 data-t="usH">Eyesistent, das sind wir beide</h2>
   <p class="lead" data-t="usP">Wir sind die Inhaber von Eyesistent. Hast du eine Frage oder eine Idee für ein Buch? Schreib uns, wir freuen uns darauf.</p>
-  <a class="button" href="mailto:ozan.kocabas@eyesistent.com" data-t="usMail">E-Mail schreiben</a></div>
+  <a class="button" href="mailto:ozan.kocabas@eyesistent.com" data-form="message" data-t="usMail">Nachricht schreiben</a></div>
 </div></section>
 
 <section class="end"><div class="wrap">
   <svg class="lid" viewBox="0 0 380 60" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#F07878"/><stop offset=".28" stop-color="#E8AD45"/><stop offset=".55" stop-color="#35BFC0"/><stop offset=".76" stop-color="#4285E8"/><stop offset="1" stop-color="#8057D8"/></linearGradient></defs><path d="M6 8 Q190 88 374 8" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round"/></svg>
-  <h2 data-t="endH">Bald im App Store</h2><p class="lead" data-t="endP">Eyesistent Photobooks erscheint für iPhone und iPad, in 32 Sprachen. Sei unter den Ersten: Schreib uns an ozan.kocabas@eyesistent.com, und du bekommst eine E-Mail, sobald es losgeht.</p>
-  <a class="button early" href="mailto:ozan.kocabas@eyesistent.com?subject=Early%20Access&amp;body=Hallo%20Eyesistent%2C%0D%0A%0D%0Aich%20m%C3%B6chte%20Early%20Access.%20Bitte%20schreibt%20mir%20an%20diese%20E-Mail-Adresse%2C%20sobald%20die%20App%20verf%C3%BCgbar%20ist.%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe" data-t="early">Early Access sichern</a>
+  <h2 data-t="endH">Bald im App Store</h2><p class="lead" data-t="endP">Eyesistent Photobooks erscheint für iPhone und iPad, in 32 Sprachen. Sei unter den Ersten: Trag dich ein, und du bekommst eine E-Mail, sobald es losgeht.</p>
+  <a class="button" href="mailto:ozan.kocabas@eyesistent.com?subject=Early%20Access" data-form="early" data-t="early">Early Access sichern</a>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Eyesistent</span><a href="impressum.html" data-t="imprint">Impressum</a><a href="datenschutz.html" data-t="policy">Datenschutz</a></div></footer>
-<script src="site.js?v=15"></script>
+<dialog id="form" aria-labelledby="formTitle">
+  <form novalidate>
+    <button type="button" class="close" id="formClose" aria-label="Schließen">×</button>
+    <h2 id="formTitle" tabindex="-1"></h2>
+    <p class="lead" id="formLead" role="status"></p>
+    <div id="formFields">
+      <label for="fMail" data-t="fMail">Deine E-Mail-Adresse</label>
+      <input id="fMail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required>
+      <label for="fName" data-t="fName">Dein Name (freiwillig)</label>
+      <input id="fName" name="name" autocomplete="name" maxlength="80">
+      <div id="fTextRow"><label for="fText" data-t="fText">Deine Nachricht</label>
+      <textarea id="fText" name="message" rows="5" maxlength="3000"></textarea></div>
+      <input class="extra" name="extra" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="wrong" id="formWrong" role="alert"></p>
+      <button class="button" id="formSend"></button>
+      <p class="caption"><span id="formNote"></span> <a href="datenschutz.html" target="_blank" data-t="policy">Datenschutz</a></p>
+    </div>
+  </form>
+</dialog>
+<script src="site.js?v=16"></script>
 </body>
 </html>

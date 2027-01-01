@@ -56,7 +56,7 @@ const TEXTS = {
     f5: "Tell AIsistent what you want",
     f5p: "The chat doesn’t just answer, it changes your book.",
     ai: "The family in the example photos does not exist. The pictures were made with AI; the recordings from the app are real and shortened.",
-    endP: "Eyesistent Photobooks is coming to iPhone and iPad, in 32 languages. Be one of the first: write to ozan.kocabas@eyesistent.com and you get an email as soon as we launch.",
+    endP: "Eyesistent Photobooks is coming to iPhone and iPad, in 32 languages. Be one of the first: sign up and you get an email as soon as we launch.",
     vAuto: "Recording from the app: 31 travel photos are selected and become a book with a cover, a trip map and pages.",
     vMaps: "Recording from the app: trip map with France and Italy, pages with maps of Paris and Rome, then the same trip map as satellite and classic.",
     vStamp: "Recording from the app: a map stamp of Venice is placed on a page, becomes a Polaroid and changes to satellite.",
@@ -75,7 +75,6 @@ const TEXTS = {
     s4: "Block World",
     usH: "Eyesistent is the two of us",
     usP: "We are the owners of Eyesistent. Do you have a question or an idea for a book? Write to us, we would love to hear it.",
-    usMail: "Write an email",
     usAlt: "The owners of Eyesistent",
     vaultH: "Everybody took photos. Here they come together.",
     vaultP: "Share a link or put the QR code on every table as a card. All guests upload their photos in the browser, without an app or an account.",
@@ -94,9 +93,6 @@ const TEXTS = {
     imprint: "Legal notice",
     policy: "Privacy policy",
     early: "Get early access",
-    earlyN: "Just send us the ready-made email. We write to you as soon as the app is here.",
-    mailS: "Early Access",
-    mailB: "Hello Eyesistent,\n\nI would like early access. Please email me at this address as soon as the app is available.\n\nBest wishes",
     b2p: "With a trip map, routes and stamps.",
     b4p: "Your day, with your guests’ photos too.",
     c1p: "Only one photo per person and style goes to the AI service. The next book uses the same character again. The service doesn’t train with the photo and deletes it after 30 days at most.",
@@ -107,6 +103,29 @@ const TEXTS = {
     li1: "Swipe on the page and add grandma, siblings or friends. You can change the words and the font too.",
     vStory: "Example from the app: after the wish “red scarf for dad, chocolate cake” the page changes. Then Grandma and Lena are added under the characters and join the family at the table.",
     stCap: "The pictures come from the app’s own templates; the changed pages in the clip are examples. In your book, it draws your family in their place.",
+    earlyN: "Enter your email address. We write to you as soon as the app is here.",
+    usMail: "Write a message",
+    fMail: "Your email address",
+    fName: "Your name (optional)",
+    fText: "Your message",
+    fClose: "Close",
+    fSending: "Sending …",
+    fEarlyH: "Get early access",
+    fEarlyP: "We send you an email as soon as the app is available.",
+    fEarlySend: "Sign me up",
+    fEarlyNote: "We use your address only for this. You can sign off at any time.",
+    fEarlyDoneH: "You're on the list",
+    fEarlyDoneP: "We write to you as soon as the app is here. Thank you!",
+    fMsgH: "Write to us",
+    fMsgP: "A question or an idea? We answer by email.",
+    fMsgSend: "Send message",
+    fMsgNote: "We use your details only to answer you.",
+    fMsgDoneH: "Your message has been sent",
+    fMsgDoneP: "Thank you! We will answer you by email.",
+    fBadMail: "Please check your email address.",
+    fNoText: "Please write a message.",
+    fMany: "Too many attempts right now. Please try again in an hour.",
+    fFail: "That didn't work. Please try again or write to ozan.kocabas@eyesistent.com.",
   },
   pl: {
     v2: "W aplikacji przeglądasz wszystkie zdjęcia i widzisz, kto je zrobił, kiedy i gdzie.",
@@ -163,7 +182,7 @@ const TEXTS = {
     f5: "Powiedz AIsistentowi, czego chcesz",
     f5p: "Czat nie tylko odpowiada, ale zmienia Twoją książkę.",
     ai: "Rodzina z przykładowych zdjęć nie istnieje. Zdjęcia powstały z pomocą AI, a nagrania z aplikacji są prawdziwe i skrócone.",
-    endP: "Eyesistent Photobooks ukaże się na iPhone'a i iPada, w 32 językach. Bądź wśród pierwszych: napisz na ozan.kocabas@eyesistent.com, a dostaniesz e-mail, gdy tylko ruszymy.",
+    endP: "Eyesistent Photobooks ukaże się na iPhone'a i iPada, w 32 językach. Bądź wśród pierwszych: zapisz się, a dostaniesz e-mail, gdy tylko ruszymy.",
     vAuto: "Nagranie z aplikacji: wybór 31 zdjęć z podróży, z których powstaje książka z okładką, mapą i stronami.",
     vMaps: "Nagranie z aplikacji: mapa podróży z Francją i Włochami, strony z mapami Paryża i Rzymu, potem ta sama mapa w wersji satelitarnej i klasycznej.",
     vStamp: "Nagranie z aplikacji: pieczątka z mapą Wenecji trafia na stronę, zmienia się w polaroid i w widok satelitarny.",
@@ -182,7 +201,6 @@ const TEXTS = {
     s4: "Świat z klocków",
     usH: "Eyesistent to my dwoje",
     usP: "Jesteśmy właścicielami Eyesistent. Masz pytanie albo pomysł na książkę? Napisz do nas, chętnie odpowiemy.",
-    usMail: "Napisz e-mail",
     usAlt: "Właściciele Eyesistent",
     vaultH: "Wszyscy robili zdjęcia. Tu są razem.",
     vaultP: "Udostępnij link albo postaw kod QR jako kartę na każdym stole. Wszyscy goście dodają zdjęcia w przeglądarce, bez aplikacji i bez konta.",
@@ -201,9 +219,6 @@ const TEXTS = {
     imprint: "Informacje prawne",
     policy: "Polityka prywatności",
     early: "Zapisz się na wczesny dostęp",
-    earlyN: "Wyślij nam gotowy e-mail. Napiszemy do Ciebie, gdy tylko aplikacja się pojawi.",
-    mailS: "Early Access",
-    mailB: "Dzień dobry,\n\nproszę o wczesny dostęp. Napiszcie na ten adres e-mail, gdy aplikacja będzie dostępna.\n\nPozdrawiam",
     b2p: "Z mapą podróży, trasami i pieczątkami.",
     b4p: "Wasz dzień, także ze zdjęciami gości.",
     c1p: "Do usługi AI trafia tylko jedno zdjęcie na osobę i styl. Następna książka użyje tej samej postaci. Usługa nie trenuje na zdjęciu i usuwa je najpóźniej po 30 dniach.",
@@ -214,19 +229,61 @@ const TEXTS = {
     li1: "Przesuń stronę i dodaj babcię, rodzeństwo lub przyjaciół. Możesz też zmienić tekst i czcionkę.",
     vStory: "Przykład z aplikacji: po życzeniu „czerwony szalik dla taty, tort czekoladowy” strona się zmienia. Potem babcia i Lena zostają dodane wśród postaci i dołączają do rodziny przy stole.",
     stCap: "Obrazki pochodzą z szablonów aplikacji, a zmienione strony w klipie to przykłady. W Twojej książce narysuje ona zamiast nich Twoją rodzinę.",
+    earlyN: "Wpisz swój adres e-mail. Napiszemy do Ciebie, gdy tylko aplikacja się pojawi.",
+    usMail: "Napisz wiadomość",
+    fMail: "Twój adres e-mail",
+    fName: "Twoje imię (opcjonalnie)",
+    fText: "Twoja wiadomość",
+    fClose: "Zamknij",
+    fSending: "Wysyłanie …",
+    fEarlyH: "Zapisz się na wczesny dostęp",
+    fEarlyP: "Wyślemy Ci e-mail, gdy tylko aplikacja będzie dostępna.",
+    fEarlySend: "Zapisz mnie",
+    fEarlyNote: "Używamy Twojego adresu tylko do tego celu. W każdej chwili możesz się wypisać.",
+    fEarlyDoneH: "Jesteś na liście",
+    fEarlyDoneP: "Napiszemy do Ciebie, gdy tylko aplikacja się pojawi. Dziękujemy!",
+    fMsgH: "Napisz do nas",
+    fMsgP: "Masz pytanie albo pomysł? Odpowiemy e-mailem.",
+    fMsgSend: "Wyślij wiadomość",
+    fMsgNote: "Używamy Twoich danych tylko po to, aby Ci odpowiedzieć.",
+    fMsgDoneH: "Wiadomość została wysłana",
+    fMsgDoneP: "Dziękujemy! Odpowiemy Ci e-mailem.",
+    fBadMail: "Sprawdź swój adres e-mail.",
+    fNoText: "Napisz wiadomość.",
+    fMany: "Za dużo prób. Spróbuj ponownie za godzinę.",
+    fFail: "Nie udało się. Spróbuj ponownie lub napisz na ozan.kocabas@eyesistent.com.",
   },
 };
 const parts = [...document.querySelectorAll("[data-t]")];
 TEXTS.de = Object.fromEntries(parts.map(e => [e.dataset.t, e.textContent])); TEXTS.de.title = document.title;
-Object.assign(TEXTS.de, {"mailS": "Early Access", "mailB": "Hallo Eyesistent,\n\nich möchte Early Access. Bitte schreibt mir an diese E-Mail-Adresse, sobald die App verfügbar ist.\n\nViele Grüße", "prev": "Zurück", "next": "Weiter"});
+Object.assign(TEXTS.de, {
+    prev: "Zurück",
+    next: "Weiter",
+    fClose: "Schließen",
+    fSending: "Wird gesendet …",
+    fEarlyH: "Early Access sichern",
+    fEarlyP: "Wir schicken dir eine E-Mail, sobald die App verfügbar ist.",
+    fEarlySend: "Eintragen",
+    fEarlyNote: "Wir nutzen deine Adresse nur dafür. Du kannst dich jederzeit abmelden.",
+    fEarlyDoneH: "Du stehst auf der Liste",
+    fEarlyDoneP: "Wir schreiben dir, sobald die App da ist. Danke!",
+    fMsgH: "Schreib uns",
+    fMsgP: "Eine Frage oder eine Idee? Wir antworten dir per E-Mail.",
+    fMsgSend: "Nachricht senden",
+    fMsgNote: "Wir nutzen deine Angaben nur, um dir zu antworten.",
+    fMsgDoneH: "Deine Nachricht ist verschickt",
+    fMsgDoneP: "Danke! Wir antworten dir per E-Mail.",
+    fBadMail: "Bitte prüfe deine E-Mail-Adresse.",
+    fNoText: "Bitte schreib eine Nachricht.",
+    fMany: "Gerade zu viele Versuche. Bitte probiere es in einer Stunde noch einmal.",
+    fFail: "Das hat nicht geklappt. Bitte probiere es noch einmal oder schreib an ozan.kocabas@eyesistent.com.",
+});
 const alts = [...document.querySelectorAll("[data-alt]")]; for (const e of alts) TEXTS.de[e.dataset.alt] = e.alt;
 const picker = document.getElementById("lang");
 function show(lang) {
   document.documentElement.lang = lang; document.title = TEXTS[lang].title; picker.value = lang;
   for (const e of parts) e.textContent = TEXTS[lang][e.dataset.t] ?? TEXTS.de[e.dataset.t];
   for (const e of alts) e.alt = TEXTS[lang][e.dataset.alt];
-  const mail = "mailto:ozan.kocabas@eyesistent.com?subject=" + encodeURIComponent(TEXTS[lang].mailS) + "&body=" + encodeURIComponent(TEXTS[lang].mailB.replaceAll("\n", "\r\n"));
-  for (const e of document.querySelectorAll(".early")) e.href = mail;
   for (const e of document.querySelectorAll(".arrow")) e.ariaLabel = TEXTS[lang][e.dataset.by < 0 ? "prev" : "next"];
 }
 // Nothing is stored: the chosen language only stands in the address.
@@ -244,3 +301,46 @@ for (const arrow of document.querySelectorAll(".arrow")) arrow.onclick = () => {
 
 const faces = document.getElementById("faces"); faces.classList.add("wait");
 new IntersectionObserver(([e]) => faces.classList.toggle("wait", !e.isIntersecting), { threshold: .5 }).observe(faces);
+
+// Early Access and messages: a form, because many people have no mail app. Without JavaScript the buttons open an email.
+const FORM = "https://qreleyrivnxajrcozvla.supabase.co/functions/v1/website-form";
+const box = document.getElementById("form"), form = box.querySelector("form"), at = id => document.getElementById(id);
+const say = key => TEXTS[document.documentElement.lang][key];
+let kind = "Early", busy = false;
+function fill(done) {
+  at("formTitle").textContent = say(`f${kind}${done ? "Done" : ""}H`); at("formLead").textContent = say(`f${kind}${done ? "Done" : ""}P`);
+  at("formSend").textContent = say(`f${kind}Send`); at("formNote").textContent = say(`f${kind}Note`);
+  at("formClose").ariaLabel = say("fClose"); at("formWrong").textContent = "";
+  at("formFields").hidden = done; at("fTextRow").hidden = kind === "Early";
+  for (const e of form.elements) e.removeAttribute("aria-invalid");
+}
+function wrong(key, field) {
+  at("formWrong").textContent = say(key);
+  if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
+}
+for (const e of document.querySelectorAll("[data-form]")) e.onclick = event => {
+  event.preventDefault();
+  kind = e.dataset.form === "early" ? "Early" : "Msg"; fill(false); box.showModal(); form.email.focus();
+};
+at("formClose").onclick = () => box.close();
+box.onmousedown = event => { if (event.target === box) box.close(); };
+form.onsubmit = async event => {
+  event.preventDefault();
+  if (busy) return;
+  fill(false);
+  if (!form.email.value.trim() || !form.email.validity.valid) return wrong("fBadMail", form.email);
+  if (kind === "Msg" && !form.message.value.trim()) return wrong("fNoText", form.message);
+  const sent = kind; busy = true; at("formSend").disabled = true; at("formSend").textContent = say("fSending");
+  let problem = "fFail";
+  try {
+    const answer = await fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(20000), body: JSON.stringify({
+      kind: kind === "Early" ? "early" : "message", email: form.email.value.trim(), name: form.elements.name.value, message: kind === "Msg" ? form.message.value : "",
+      extra: form.extra.value, language: document.documentElement.lang }) });
+    problem = answer.ok ? "" : answer.status === 429 ? "fMany" : (await answer.json()).error === "email" ? "fBadMail" : "fFail";
+  } catch { /* offline or blocked: fFail */ }
+  busy = false; at("formSend").disabled = false; at("formSend").textContent = say(`f${kind}Send`);
+  if (!problem) form.reset();
+  if (sent !== kind) return; // closed and the other form opened meanwhile
+  if (problem) return wrong(problem, problem === "fBadMail" ? form.email : null);
+  fill(true); at("formTitle").focus();
+};
